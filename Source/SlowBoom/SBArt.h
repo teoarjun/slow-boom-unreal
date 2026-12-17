@@ -48,7 +48,7 @@ namespace SBArt
 	USkeletalMeshComponent* Person(AActor* Owner, USceneComponent* Parent, const FString& Id);
 
 	TSharedPtr<FJsonObject> Level(int32 Level);
-	FText Say(const TCHAR* Key);  ///< Hindi text from data/strings_hi.csv
+	FText Say(const TCHAR* Key);  ///< game text from data/strings_en.csv
 
 	void Play(const UObject* Context, const TCHAR* Sound, double Decibels = 0.0, double PitchLow = 1.0, double PitchHigh = 1.0);
 	UAudioComponent* Loop(AActor* Owner, const TCHAR* Sound, double Decibels = 0.0);

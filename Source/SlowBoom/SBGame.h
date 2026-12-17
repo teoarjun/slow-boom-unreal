@@ -76,7 +76,7 @@ private:
 	void Begin(int32 Level);
 };
 
-/** Canvas HUD. All text is Hindi, from data/strings_hi.csv. */
+/** Canvas HUD. All text comes from data/strings_en.csv. */
 UCLASS()
 class ASBHud : public AHUD
 {

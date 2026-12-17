@@ -1,10 +1,10 @@
 # Slow-Boom for Unreal Engine 5
 
-Everything needed to build **स्लो-बूम (Slow-Boom)**, the slow-motion missile game set in Pune, in Unreal Engine 5: the full requirements document, all assets, and every level as data in Unreal units.
+Everything needed to build **Slow-Boom**, the slow-motion missile game set in Pune, in Unreal Engine 5: the full requirements document, all assets, and every level as data in Unreal units.
 
 ![Slow-Boom](docs/images/game_missile.jpg)
 
-**The `develop` branch has a playable Unreal 5.9 project**: all three missions, built from the models, sounds, Hindi text and level files in this repo. Still missing: choosing a hero, the intro, touch controls and graphics settings. The original is the Godot version, [`teoarjun/slow-boom`](https://github.com/teoarjun/slow-boom).
+**The `develop` branch has a playable Unreal 5.9 project**: all three missions, built from the models, sounds, text and level files in this repo. Still missing: choosing a hero, the intro, touch controls and graphics settings. The original is the Godot version, [`teoarjun/slow-boom`](https://github.com/teoarjun/slow-boom).
 
 | Mission 1 | Mission 2 |
 |---|---|
@@ -15,7 +15,27 @@ Everything needed to build **स्लो-बूम (Slow-Boom)**, the slow-moti
 | [Full document](docs/SLOW_BOOM_UE5_DOCUMENT.md) | Requirements, gameplay numbers, architecture, materials, screens, tests, build order |
 | [Asset catalogue](docs/ASSETS.md) | Every mesh, character and sound, with pictures |
 | `assets/` | 171 static meshes, 11 rigged characters, 9 sounds, textures, HUD icons, fonts |
-| `data/` | Levels, characters, mesh list, Hindi text |
+| `data/` | Levels, characters, mesh list, all game text |
+
+## The reality of this project
+
+| | |
+|---|---|
+| **What it is** | A build plan, exported assets, level data, and on `develop` a playable Unreal project |
+| **Made by** | [teoarjun](https://github.com/teoarjun), directing AI |
+| **AI used** | Claude Opus 5.5 in Claude Code wrote the document and the export tool. Muse was also used by the creator on the Slow-Boom project, outside these logs |
+| **Tools** | Godot 4.8 (runs the original game and exports it), Python for checks, Git LFS. Unreal Engine 5.8 is the target, not a tool used so far: the development PC cannot run it |
+| **Time** | 24 minutes from prompt to published repo, on 18 December 2026. The original game took about 5 hours 20 minutes the day before |
+| **Not made by AI here** | The characters are free CC0 models by Quaternius, recoloured and changed by code. The font is Baloo 2 |
+
+The prompt, unedited:
+
+```text
+i want to make this exact game in Unreal Engine 5 also, create a full document along with assets & publish into github. 
+Make sure to add full requirement
+```
+
+All prompts, the timeline and the open problems of the original game: [How Slow-Boom was made](https://github.com/teoarjun/slow-boom/blob/main/docs/MAKING_OF.md).
 
 ## Run the Unreal project
 
@@ -50,7 +70,7 @@ Gamepad works for play: sticks, right trigger to fire, left shoulder to boost, A
 |---|---|
 | `SBMission` | Rules: timer, missiles, chains, stars, win and lose |
 | `SBLevels` | Builds a mission from `data/levels` |
-| `SBArt` | Finds meshes, characters, sounds, fonts and Hindi text |
+| `SBArt` | Finds meshes, characters, sounds, fonts and text |
 | `SBAnim` | Blends legs, arms, recoil and flinch |
 | `SBEffects` | Fire, smoke, sparks and missile trail |
 | `SBDestruction` | Buildings, vehicles, debris, gate, bomb |
@@ -82,7 +102,7 @@ godot --path . res://tools/export.tscn -- --out=/path/to/slow-boom-unreal/assets
 godot --path . --resolution 1600x900 res://tools/verify.tscn -- --out=/path/to/slow-boom-unreal/assets --shots=/existing/folder
 ```
 
-The last command rebuilds the levels from the exported files and saves pictures to compare. Fonts, HUD icons and the Hindi text table are not part of this export.
+The last command rebuilds the levels from the exported files and saves pictures to compare. Fonts, HUD icons and the text table are not part of this export.
 
 ## Licences
 

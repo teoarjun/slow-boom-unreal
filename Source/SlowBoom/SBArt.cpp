@@ -187,7 +187,7 @@ FText SBArt::Say(const TCHAR* Key)
 	static const FName Table("SB_Game");
 	if (!FStringTableRegistry::Get().FindStringTable(Table))
 	{
-		FStringTableRegistry::Get().Internal_LocTableFromFile(Table, TEXT("SlowBoom"), TEXT("data/strings_hi.csv"), FPaths::ProjectDir());
+		FStringTableRegistry::Get().Internal_LocTableFromFile(Table, TEXT("SlowBoom"), TEXT("data/strings_en.csv"), FPaths::ProjectDir());
 	}
 	return FText::FromStringTable(Table, Key);
 }

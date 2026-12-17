@@ -25,7 +25,7 @@ public:
 
 	UMaterialInstanceDynamic* Paint(const FLinearColor& Colour);
 	UMaterialInstanceDynamic* Toon(const FSBTint& Tint);
-	/** Shop sign: Hindi text drawn once into a texture. */
+	/** Shop sign: text drawn once into a texture. */
 	UMaterialInstanceDynamic* Sign(const FString& Text, const FLinearColor& Back, const FLinearColor& Ink, const FIntPoint& Pixels);
 
 	virtual void Tick(float DeltaTime) override;

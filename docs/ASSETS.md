@@ -8,17 +8,17 @@ Generated from `data/mesh_catalog.json` and `data/characters.json`. Sizes are Un
 
 | File | Type | Name | Height cm | Triangles | Component scale | Weapon (bone) |
 |---|---|---|---|---|---|---|
-| `SK_Meera.glb` | hero | मीरा | 188.7 | 4016 | 1 / 1 / 1 | SM_Launcher (Chest) |
-| `SK_Veer.glb` | hero | वीर | 191.6 | 5437 | 1 / 1 / 1 | SM_Launcher (Chest) |
-| `SK_Tara.glb` | hero | तारा | 204.4 | 3318 | 1 / 1 / 1 | SM_Launcher (Chest) |
-| `SK_Golu.glb` | hero | गोलू | 195.9 | 3038 | 1.18 / 1.18 / 1 | SM_Launcher (Chest) |
-| `SK_Robo.glb` | hero | रोबो-7 | 195.9 | 5278 | 1 / 1 / 1 | SM_Launcher (Chest) |
-| `SK_GoonA.glb` | goon | गुंडा | 206 | 3090 | 1 / 1 / 1 | SM_Rifle (Wrist_R) |
-| `SK_GoonB.glb` | goon | पहलवान | 192.5 | 3680 | 1.22 / 1.22 / 1 | SM_Rifle (Wrist_R) |
-| `SK_GoonC.glb` | goon | चश्मा | 190.7 | 3876 | 1 / 1 / 1 | SM_Rifle (Wrist_R) |
-| `SK_GuestA.glb` | hostage | यात्री | 188.6 | 3396 | 1 / 1 / 1 | none |
-| `SK_GuestB.glb` | hostage | पायलट | 191.5 | 3806 | 1 / 1 / 1 | none |
-| `SK_GuestC.glb` | hostage | चाचा | 191.2 | 3282 | 1.1 / 1.1 / 1 | none |
+| `SK_Meera.glb` | hero | Meera | 188.7 | 4016 | 1 / 1 / 1 | SM_Launcher (Chest) |
+| `SK_Veer.glb` | hero | Veer | 191.6 | 5437 | 1 / 1 / 1 | SM_Launcher (Chest) |
+| `SK_Tara.glb` | hero | Tara | 204.4 | 3318 | 1 / 1 / 1 | SM_Launcher (Chest) |
+| `SK_Golu.glb` | hero | Golu | 195.9 | 3038 | 1.18 / 1.18 / 1 | SM_Launcher (Chest) |
+| `SK_Robo.glb` | hero | Robo-7 | 195.9 | 5278 | 1 / 1 / 1 | SM_Launcher (Chest) |
+| `SK_GoonA.glb` | goon | Goon | 206 | 3090 | 1 / 1 / 1 | SM_Rifle (Wrist_R) |
+| `SK_GoonB.glb` | goon | Bruiser | 192.5 | 3680 | 1.22 / 1.22 / 1 | SM_Rifle (Wrist_R) |
+| `SK_GoonC.glb` | goon | Visor | 190.7 | 3876 | 1 / 1 / 1 | SM_Rifle (Wrist_R) |
+| `SK_GuestA.glb` | hostage | Passenger | 188.6 | 3396 | 1 / 1 / 1 | none |
+| `SK_GuestB.glb` | hostage | Pilot | 191.5 | 3806 | 1 / 1 / 1 | none |
+| `SK_GuestC.glb` | hostage | Uncle | 191.2 | 3282 | 1.1 / 1.1 / 1 | none |
 
 ## assets/meshes/vehicles
 
@@ -259,4 +259,4 @@ Generated from `data/mesh_catalog.json` and `data/characters.json`. Sizes are Un
 | `textures/T_SunShade_L1..L3.png` | Starting ground shade per level; the game bakes it again after each chain |
 | `ui/T_UI_*.png` | Stars, missile, goal marker, crosshair, touch buttons and stick |
 | `ui/icon.svg` | App icon source |
-| `fonts/Baloo2-SemiBold / Bold / ExtraBold.ttf` | Weights 600, 700, 800 of Baloo 2, with Devanagari |
+| `fonts/Baloo2-SemiBold / Bold / ExtraBold.ttf` | Weights 600, 700, 800 of Baloo 2 |

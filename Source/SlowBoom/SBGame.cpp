@@ -401,12 +401,12 @@ void ASBHud::DrawMenu(const ASBGameMode& G)
 	{
 		const double Y = H * 0.36 + i * 136 * S;
 		const int32* Best = G.Save ? G.Save->BestStars.Find(i) : nullptr;
-		Card(X, Y + 8 * S, 660 * S, 114 * S, 24, SB::Hex(TEXT("171140")));
-		Card(X, Y, 660 * S, 114 * S, 24, Ink);
+		Card(X, Y + 8 * S, 720 * S, 114 * S, 24, SB::Hex(TEXT("171140")));
+		Card(X, Y, 720 * S, 114 * S, 24, Ink);
 		Text(Plain(FString::FromInt(i + 1)), X + 54 * S, Y + 12 * S, 60, Amber, 0.5);
 		Text(SBLevels::Name(i), X + 104 * S, Y + 4 * S, 36, Ivory);
 		Text(SBLevels::Place(i), X + 104 * S, Y + 62 * S, 25, Dim);
-		Stars(X + 576 * S, Y + 57 * S, 38, Best ? *Best : 0);
+		Stars(X + 640 * S, Y + 57 * S, 38, Best ? *Best : 0);
 	}
 	Card(X, H * 0.76 + 8 * S, 450 * S, 100 * S, 24, SB::Hex(TEXT("b98a00")));
 	Card(X, H * 0.76, 450 * S, 100 * S, 24, Amber);
