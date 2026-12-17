@@ -1,0 +1,2554 @@
+[
+  {
+    "name": "SM_Rickshaw",
+    "folder": "assets/meshes/vehicles",
+    "triangles": 848,
+    "vertices": 1332,
+    "size_cm": [
+      261.0,
+      144.0,
+      176.7
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_Car",
+    "folder": "assets/meshes/vehicles",
+    "triangles": 1176,
+    "vertices": 1980,
+    "size_cm": [
+      420.8,
+      204.0,
+      127.5
+    ],
+    "tint_slots": [
+      5
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Tempo",
+    "folder": "assets/meshes/vehicles",
+    "triangles": 860,
+    "vertices": 1284,
+    "size_cm": [
+      484.5,
+      212.0,
+      245.0
+    ],
+    "tint_slots": [
+      5
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Gas",
+    "folder": "assets/meshes/vehicles",
+    "triangles": 912,
+    "vertices": 885,
+    "size_cm": [
+      107.3,
+      112.6,
+      105.5
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_Tanker",
+    "folder": "assets/meshes/vehicles",
+    "triangles": 1300,
+    "vertices": 1586,
+    "size_cm": [
+      699.0,
+      224.0,
+      286.0
+    ],
+    "tint_slots": [
+      5
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cart",
+    "folder": "assets/meshes/vehicles",
+    "triangles": 612,
+    "vertices": 768,
+    "size_cm": [
+      212.0,
+      134.0,
+      129.0
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_Wheel",
+    "folder": "assets/meshes/vehicles",
+    "triangles": 132,
+    "vertices": 150,
+    "size_cm": [
+      66.3,
+      24.0,
+      68.0
+    ],
+    "tint_slots": [],
+    "note": "Flies off when a vehicle explodes"
+  },
+  {
+    "name": "SM_ChaiStall",
+    "folder": "assets/meshes/props",
+    "triangles": 648,
+    "vertices": 930,
+    "size_cm": [
+      149.6,
+      220.0,
+      242.8
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_FruitCart",
+    "folder": "assets/meshes/props",
+    "triangles": 1420,
+    "vertices": 1552,
+    "size_cm": [
+      149.6,
+      220.0,
+      237.8
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_Scooter",
+    "folder": "assets/meshes/props",
+    "triangles": 592,
+    "vertices": 559,
+    "size_cm": [
+      66.0,
+      176.8,
+      110.0
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_Pots",
+    "folder": "assets/meshes/props",
+    "triangles": 230,
+    "vertices": 207,
+    "size_cm": [
+      70.9,
+      129.0,
+      121.0
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_Tree",
+    "folder": "assets/meshes/props",
+    "triangles": 968,
+    "vertices": 788,
+    "size_cm": [
+      378.9,
+      386.2,
+      555.3
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_StreetLamp",
+    "folder": "assets/meshes/props",
+    "triangles": 88,
+    "vertices": 136,
+    "size_cm": [
+      174.0,
+      26.0,
+      564.0
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_Kerb",
+    "folder": "assets/meshes/props",
+    "triangles": 24,
+    "vertices": 48,
+    "size_cm": [
+      25.0,
+      400.0,
+      16.0
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_RoadDash",
+    "folder": "assets/meshes/props",
+    "triangles": 12,
+    "vertices": 24,
+    "size_cm": [
+      260.0,
+      18.0,
+      3.0
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_Gate_Stonework",
+    "folder": "assets/meshes/landmarks",
+    "triangles": 2120,
+    "vertices": 3432,
+    "size_cm": [
+      542.8,
+      2700.0,
+      1410.0
+    ],
+    "tint_slots": [],
+    "note": "Shaniwar Wada gate"
+  },
+  {
+    "name": "SM_Gate_Doors",
+    "folder": "assets/meshes/landmarks",
+    "triangles": 1296,
+    "vertices": 1752,
+    "size_cm": [
+      64.0,
+      632.0,
+      540.0
+    ],
+    "tint_slots": [],
+    "note": "Slides up 520 cm when opened"
+  },
+  {
+    "name": "SM_AgaKhanPalace",
+    "folder": "assets/meshes/landmarks",
+    "triangles": 3102,
+    "vertices": 4230,
+    "size_cm": [
+      886.4,
+      2660.0,
+      1754.0
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_PataleshwarMandapa",
+    "folder": "assets/meshes/landmarks",
+    "triangles": 3320,
+    "vertices": 5852,
+    "size_cm": [
+      1141.0,
+      1141.0,
+      505.0
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_HillTemple",
+    "folder": "assets/meshes/landmarks",
+    "triangles": 4015,
+    "vertices": 4733,
+    "size_cm": [
+      1400.0,
+      3000.0,
+      2420.0
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_ShindeChhatri",
+    "folder": "assets/meshes/landmarks",
+    "triangles": 12411,
+    "vertices": 15163,
+    "size_cm": [
+      1060.0,
+      1800.0,
+      1991.0
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_Airliner",
+    "folder": "assets/meshes/landmarks",
+    "triangles": 1932,
+    "vertices": 2297,
+    "size_cm": [
+      2640.0,
+      2352.9,
+      910.6
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_Missile",
+    "folder": "assets/meshes/weapons",
+    "triangles": 496,
+    "vertices": 513,
+    "size_cm": [
+      133.2,
+      67.4,
+      67.4
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_MissileFlame",
+    "folder": "assets/meshes/weapons",
+    "triangles": 164,
+    "vertices": 131,
+    "size_cm": [
+      71.6,
+      22.0,
+      22.0
+    ],
+    "tint_slots": [],
+    "note": "Attach 75 cm behind the missile centre"
+  },
+  {
+    "name": "SM_Launcher",
+    "folder": "assets/meshes/weapons",
+    "triangles": 348,
+    "vertices": 426,
+    "size_cm": [
+      119.9,
+      22.0,
+      35.8
+    ],
+    "tint_slots": [],
+    "note": "Attach to bone Chest"
+  },
+  {
+    "name": "SM_Rifle",
+    "folder": "assets/meshes/weapons",
+    "triangles": 76,
+    "vertices": 130,
+    "size_cm": [
+      83.0,
+      6.0,
+      28.1
+    ],
+    "tint_slots": [],
+    "note": "Attach to bone Wrist_R"
+  },
+  {
+    "name": "SM_Bullet",
+    "folder": "assets/meshes/weapons",
+    "triangles": 80,
+    "vertices": 63,
+    "size_cm": [
+      20.0,
+      20.0,
+      20.0
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_Bomb",
+    "folder": "assets/meshes/weapons",
+    "triangles": 740,
+    "vertices": 920,
+    "size_cm": [
+      140.0,
+      180.0,
+      210.0
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_Ring_Hostage",
+    "folder": "assets/meshes/fx",
+    "triangles": 200,
+    "vertices": 126,
+    "size_cm": [
+      138.9,
+      138.9,
+      1.7
+    ],
+    "tint_slots": [],
+    "note": "White; colour comes from the material"
+  },
+  {
+    "name": "SM_Ring_Bomb",
+    "folder": "assets/meshes/fx",
+    "triangles": 640,
+    "vertices": 390,
+    "size_cm": [
+      518.9,
+      518.9,
+      1.7
+    ],
+    "tint_slots": [],
+    "note": "White; colour comes from the material"
+  },
+  {
+    "name": "SM_Ring_Shockwave",
+    "folder": "assets/meshes/fx",
+    "triangles": 288,
+    "vertices": 185,
+    "size_cm": [
+      200.0,
+      200.0,
+      7.0
+    ],
+    "tint_slots": [],
+    "note": "White; colour comes from the material"
+  },
+  {
+    "name": "SM_Puff",
+    "folder": "assets/meshes/fx",
+    "triangles": 168,
+    "vertices": 104,
+    "size_cm": [
+      97.5,
+      97.5,
+      100.0
+    ],
+    "tint_slots": [],
+    "note": "Niagara mesh particle for fire and smoke"
+  },
+  {
+    "name": "SM_DebrisChunk",
+    "folder": "assets/meshes/fx",
+    "triangles": 24,
+    "vertices": 48,
+    "size_cm": [
+      192.0,
+      142.5,
+      142.5
+    ],
+    "tint_slots": [
+      1
+    ],
+    "note": "Quarter of a shattered building cell"
+  },
+  {
+    "name": "SM_DebrisPanel",
+    "folder": "assets/meshes/fx",
+    "triangles": 12,
+    "vertices": 24,
+    "size_cm": [
+      100.0,
+      100.0,
+      100.0
+    ],
+    "tint_slots": [
+      5
+    ],
+    "note": "1 m cube; scale it per piece"
+  },
+  {
+    "name": "SM_SignBoard_W2",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 24,
+    "vertices": 48,
+    "size_cm": [
+      16.0,
+      492.0,
+      66.5
+    ],
+    "tint_slots": [
+      4,
+      6
+    ],
+    "note": "Shop name board, 2 cells wide"
+  },
+  {
+    "name": "SM_SignBoard_W3",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 24,
+    "vertices": 48,
+    "size_cm": [
+      16.0,
+      738.0,
+      66.5
+    ],
+    "tint_slots": [
+      4,
+      6
+    ],
+    "note": "Shop name board, 3 cells wide"
+  },
+  {
+    "name": "SM_ColourCheck",
+    "folder": "assets/meshes/fx",
+    "triangles": 84,
+    "vertices": 168,
+    "size_cm": [
+      45.0,
+      345.0,
+      45.0
+    ],
+    "tint_slots": [],
+    "note": "Import test: see the document, section 4.3"
+  },
+  {
+    "name": "SM_Cell_Back_01",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 24,
+    "vertices": 48,
+    "size_cm": [
+      310.0,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      2,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Shop_01",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 64,
+    "vertices": 128,
+    "size_cm": [
+      408.1,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      2,
+      3,
+      4
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_CellDetail_Shop_01",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 36,
+    "vertices": 72,
+    "size_cm": [
+      0.0,
+      230.0,
+      105.0
+    ],
+    "tint_slots": [],
+    "note": "Hide beyond 3200 cm"
+  },
+  {
+    "name": "SM_Cell_Back_02",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 48,
+    "vertices": 96,
+    "size_cm": [
+      310.0,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_01",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 74,
+    "vertices": 148,
+    "size_cm": [
+      331.0,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_CellDetail_Window_01",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 4,
+    "vertices": 8,
+    "size_cm": [
+      0.0,
+      100.0,
+      160.0
+    ],
+    "tint_slots": [],
+    "note": "Hide beyond 3200 cm"
+  },
+  {
+    "name": "SM_Cell_Window_02",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 98,
+    "vertices": 196,
+    "size_cm": [
+      389.5,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_CellDetail_Window_02",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 82,
+    "vertices": 164,
+    "size_cm": [
+      83.8,
+      253.0,
+      234.5
+    ],
+    "tint_slots": [],
+    "note": "Hide beyond 3200 cm"
+  },
+  {
+    "name": "SM_Cell_Back_03",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 56,
+    "vertices": 114,
+    "size_cm": [
+      370.0,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_03",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 82,
+    "vertices": 166,
+    "size_cm": [
+      370.0,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_CellDetail_Shop_02",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 36,
+    "vertices": 72,
+    "size_cm": [
+      0.0,
+      230.0,
+      105.0
+    ],
+    "tint_slots": [],
+    "note": "Hide beyond 3200 cm"
+  },
+  {
+    "name": "SM_Cell_Back_04",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 24,
+    "vertices": 48,
+    "size_cm": [
+      310.0,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_04",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 74,
+    "vertices": 148,
+    "size_cm": [
+      389.5,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_05",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 50,
+    "vertices": 100,
+    "size_cm": [
+      331.0,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Back_05",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 32,
+    "vertices": 66,
+    "size_cm": [
+      370.0,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_06",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 82,
+    "vertices": 166,
+    "size_cm": [
+      419.5,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Shop_02",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 52,
+    "vertices": 104,
+    "size_cm": [
+      408.1,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      2,
+      3,
+      4
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_CellDetail_Shop_03",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 18,
+    "vertices": 36,
+    "size_cm": [
+      0.0,
+      236.0,
+      220.0
+    ],
+    "tint_slots": [],
+    "note": "Hide beyond 3200 cm"
+  },
+  {
+    "name": "SM_Cell_Back_06",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 48,
+    "vertices": 96,
+    "size_cm": [
+      310.0,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_07",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 74,
+    "vertices": 148,
+    "size_cm": [
+      331.0,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_08",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 98,
+    "vertices": 196,
+    "size_cm": [
+      389.5,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Back_07",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 56,
+    "vertices": 114,
+    "size_cm": [
+      370.0,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_09",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 82,
+    "vertices": 166,
+    "size_cm": [
+      370.0,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Back_08",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 56,
+    "vertices": 114,
+    "size_cm": [
+      370.0,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_10",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 82,
+    "vertices": 166,
+    "size_cm": [
+      370.0,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Back_09",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 32,
+    "vertices": 66,
+    "size_cm": [
+      370.0,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_11",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 82,
+    "vertices": 166,
+    "size_cm": [
+      419.5,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Shop_03",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 64,
+    "vertices": 128,
+    "size_cm": [
+      408.1,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      2,
+      3,
+      4
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_CellDetail_Shop_04",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 36,
+    "vertices": 72,
+    "size_cm": [
+      0.0,
+      230.0,
+      105.0
+    ],
+    "tint_slots": [],
+    "note": "Hide beyond 3200 cm"
+  },
+  {
+    "name": "SM_Cell_Back_10",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 56,
+    "vertices": 114,
+    "size_cm": [
+      370.0,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_12",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 94,
+    "vertices": 190,
+    "size_cm": [
+      375.0,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_CellDetail_Window_03",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 40,
+    "vertices": 50,
+    "size_cm": [
+      29.0,
+      164.0,
+      160.0
+    ],
+    "tint_slots": [],
+    "note": "Hide beyond 3200 cm"
+  },
+  {
+    "name": "SM_Cell_Window_13",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 98,
+    "vertices": 196,
+    "size_cm": [
+      389.5,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Back_11",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 160,
+    "vertices": 244,
+    "size_cm": [
+      310.0,
+      310.0,
+      485.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_14",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 186,
+    "vertices": 296,
+    "size_cm": [
+      331.0,
+      310.0,
+      485.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Back_12",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 60,
+    "vertices": 120,
+    "size_cm": [
+      310.0,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_15",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 110,
+    "vertices": 220,
+    "size_cm": [
+      389.5,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Shop_04",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 64,
+    "vertices": 128,
+    "size_cm": [
+      408.1,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      2,
+      3,
+      4
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_CellDetail_Shop_05",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 36,
+    "vertices": 72,
+    "size_cm": [
+      0.0,
+      230.0,
+      105.0
+    ],
+    "tint_slots": [],
+    "note": "Hide beyond 3200 cm"
+  },
+  {
+    "name": "SM_Cell_Window_16",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 74,
+    "vertices": 148,
+    "size_cm": [
+      331.0,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Back_13",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 56,
+    "vertices": 114,
+    "size_cm": [
+      370.0,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_17",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 106,
+    "vertices": 214,
+    "size_cm": [
+      419.5,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_CellDetail_Shop_06",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 36,
+    "vertices": 72,
+    "size_cm": [
+      0.0,
+      230.0,
+      105.0
+    ],
+    "tint_slots": [],
+    "note": "Hide beyond 3200 cm"
+  },
+  {
+    "name": "SM_Cell_Window_18",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 74,
+    "vertices": 148,
+    "size_cm": [
+      389.5,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_19",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 58,
+    "vertices": 118,
+    "size_cm": [
+      370.0,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_20",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 74,
+    "vertices": 148,
+    "size_cm": [
+      331.0,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Back_14",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 56,
+    "vertices": 114,
+    "size_cm": [
+      370.0,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_21",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 106,
+    "vertices": 214,
+    "size_cm": [
+      419.5,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Back_15",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 60,
+    "vertices": 120,
+    "size_cm": [
+      310.0,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_22",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 110,
+    "vertices": 220,
+    "size_cm": [
+      389.5,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Back_16",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 36,
+    "vertices": 72,
+    "size_cm": [
+      310.0,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_23",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 62,
+    "vertices": 124,
+    "size_cm": [
+      331.0,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_24",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 86,
+    "vertices": 172,
+    "size_cm": [
+      345.0,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Back_17",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 160,
+    "vertices": 244,
+    "size_cm": [
+      310.0,
+      310.0,
+      485.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_25",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 210,
+    "vertices": 344,
+    "size_cm": [
+      389.5,
+      310.0,
+      485.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_26",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 94,
+    "vertices": 190,
+    "size_cm": [
+      375.0,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_27",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 82,
+    "vertices": 166,
+    "size_cm": [
+      370.0,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_28",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 86,
+    "vertices": 172,
+    "size_cm": [
+      331.0,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Back_18",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 136,
+    "vertices": 196,
+    "size_cm": [
+      310.0,
+      310.0,
+      485.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_29",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 186,
+    "vertices": 296,
+    "size_cm": [
+      389.5,
+      310.0,
+      485.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_30",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 98,
+    "vertices": 196,
+    "size_cm": [
+      345.0,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_31",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 198,
+    "vertices": 320,
+    "size_cm": [
+      345.0,
+      310.0,
+      485.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_32",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 110,
+    "vertices": 220,
+    "size_cm": [
+      389.5,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_33",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 98,
+    "vertices": 196,
+    "size_cm": [
+      389.5,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_34",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 86,
+    "vertices": 172,
+    "size_cm": [
+      389.5,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_35",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 86,
+    "vertices": 172,
+    "size_cm": [
+      331.0,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_36",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 86,
+    "vertices": 172,
+    "size_cm": [
+      345.0,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_37",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 74,
+    "vertices": 148,
+    "size_cm": [
+      389.5,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_38",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 62,
+    "vertices": 124,
+    "size_cm": [
+      345.0,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_CellDetail_Shop_07",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 36,
+    "vertices": 72,
+    "size_cm": [
+      0.0,
+      230.0,
+      105.0
+    ],
+    "tint_slots": [],
+    "note": "Hide beyond 3200 cm"
+  },
+  {
+    "name": "SM_Cell_Window_39",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 98,
+    "vertices": 196,
+    "size_cm": [
+      389.5,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_40",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 98,
+    "vertices": 196,
+    "size_cm": [
+      389.5,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_41",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 210,
+    "vertices": 344,
+    "size_cm": [
+      389.5,
+      310.0,
+      485.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_42",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 70,
+    "vertices": 142,
+    "size_cm": [
+      375.0,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_43",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 106,
+    "vertices": 214,
+    "size_cm": [
+      419.5,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_44",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 186,
+    "vertices": 296,
+    "size_cm": [
+      331.0,
+      310.0,
+      485.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_45",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 86,
+    "vertices": 172,
+    "size_cm": [
+      389.5,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_46",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 110,
+    "vertices": 220,
+    "size_cm": [
+      389.5,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_47",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 74,
+    "vertices": 148,
+    "size_cm": [
+      345.0,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_48",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 210,
+    "vertices": 344,
+    "size_cm": [
+      389.5,
+      310.0,
+      485.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_49",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 98,
+    "vertices": 196,
+    "size_cm": [
+      345.0,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_50",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 110,
+    "vertices": 220,
+    "size_cm": [
+      389.5,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_51",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 210,
+    "vertices": 344,
+    "size_cm": [
+      389.5,
+      310.0,
+      485.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_52",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 198,
+    "vertices": 320,
+    "size_cm": [
+      345.0,
+      310.0,
+      485.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_53",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 174,
+    "vertices": 272,
+    "size_cm": [
+      345.0,
+      310.0,
+      485.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Back_19",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 32,
+    "vertices": 66,
+    "size_cm": [
+      370.0,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_54",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 82,
+    "vertices": 166,
+    "size_cm": [
+      419.5,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_55",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 110,
+    "vertices": 220,
+    "size_cm": [
+      389.5,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_56",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 186,
+    "vertices": 296,
+    "size_cm": [
+      331.0,
+      310.0,
+      485.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_L1_Road1",
+    "folder": "assets/meshes/levels",
+    "triangles": 12,
+    "vertices": 24,
+    "size_cm": [
+      19000.0,
+      7000.0,
+      10.0
+    ],
+    "tint_slots": [],
+    "note": "Use M_Road"
+  },
+  {
+    "name": "SM_L1_Road2",
+    "folder": "assets/meshes/levels",
+    "triangles": 12,
+    "vertices": 24,
+    "size_cm": [
+      16000.0,
+      1000.0,
+      6.0
+    ],
+    "tint_slots": [],
+    "note": "Use M_Road"
+  },
+  {
+    "name": "SM_L1_Road3",
+    "folder": "assets/meshes/levels",
+    "triangles": 12,
+    "vertices": 24,
+    "size_cm": [
+      16000.0,
+      300.0,
+      12.0
+    ],
+    "tint_slots": [],
+    "note": "Use M_Road"
+  },
+  {
+    "name": "SM_L1_Road4",
+    "folder": "assets/meshes/levels",
+    "triangles": 12,
+    "vertices": 24,
+    "size_cm": [
+      16000.0,
+      300.0,
+      12.0
+    ],
+    "tint_slots": [],
+    "note": "Use M_Road"
+  },
+  {
+    "name": "SM_L1_Skyline1",
+    "folder": "assets/meshes/levels",
+    "triangles": 708,
+    "vertices": 1416,
+    "size_cm": [
+      42500.0,
+      42500.0,
+      5087.1
+    ],
+    "tint_slots": [],
+    "note": "Use M_Skyline"
+  },
+  {
+    "name": "SM_L1_Static1",
+    "folder": "assets/meshes/levels",
+    "triangles": 2160,
+    "vertices": 4320,
+    "size_cm": [
+      10002.0,
+      1720.0,
+      821.0
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_57",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 106,
+    "vertices": 214,
+    "size_cm": [
+      419.5,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_58",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 58,
+    "vertices": 118,
+    "size_cm": [
+      370.0,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_59",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 106,
+    "vertices": 214,
+    "size_cm": [
+      419.5,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_60",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 106,
+    "vertices": 214,
+    "size_cm": [
+      419.5,
+      310.0,
+      395.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_61",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 86,
+    "vertices": 172,
+    "size_cm": [
+      331.0,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_62",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 186,
+    "vertices": 296,
+    "size_cm": [
+      389.5,
+      310.0,
+      485.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_63",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 86,
+    "vertices": 172,
+    "size_cm": [
+      331.0,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_64",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 186,
+    "vertices": 296,
+    "size_cm": [
+      389.5,
+      310.0,
+      485.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Window_65",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 50,
+    "vertices": 100,
+    "size_cm": [
+      331.0,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_L2_Road1",
+    "folder": "assets/meshes/levels",
+    "triangles": 12,
+    "vertices": 24,
+    "size_cm": [
+      14000.0,
+      17000.0,
+      10.0
+    ],
+    "tint_slots": [],
+    "note": "Use M_Road"
+  },
+  {
+    "name": "SM_L2_Road2",
+    "folder": "assets/meshes/levels",
+    "triangles": 24,
+    "vertices": 48,
+    "size_cm": [
+      9000.0,
+      9600.0,
+      6.0
+    ],
+    "tint_slots": [],
+    "note": "Use M_Road"
+  },
+  {
+    "name": "SM_L2_Skyline1",
+    "folder": "assets/meshes/levels",
+    "triangles": 708,
+    "vertices": 1416,
+    "size_cm": [
+      44200.0,
+      44200.0,
+      4786.8
+    ],
+    "tint_slots": [],
+    "note": "Use M_Skyline"
+  },
+  {
+    "name": "SM_L2_Static1",
+    "folder": "assets/meshes/levels",
+    "triangles": 2148,
+    "vertices": 4296,
+    "size_cm": [
+      5402.0,
+      1400.5,
+      761.0
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Terminal_01",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 26,
+    "vertices": 52,
+    "size_cm": [
+      312.0,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_CellDetail_Terminal_01",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 8,
+    "vertices": 16,
+    "size_cm": [
+      0.0,
+      272.0,
+      240.0
+    ],
+    "tint_slots": [],
+    "note": "Hide beyond 3200 cm"
+  },
+  {
+    "name": "SM_Cell_Terminal_02",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 50,
+    "vertices": 100,
+    "size_cm": [
+      312.0,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Terminal_03",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 62,
+    "vertices": 124,
+    "size_cm": [
+      312.0,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Terminal_04",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 38,
+    "vertices": 76,
+    "size_cm": [
+      312.0,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Terminal_05",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 26,
+    "vertices": 52,
+    "size_cm": [
+      312.0,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Terminal_06",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 50,
+    "vertices": 100,
+    "size_cm": [
+      312.0,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Terminal_07",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 62,
+    "vertices": 124,
+    "size_cm": [
+      312.0,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Terminal_08",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 62,
+    "vertices": 124,
+    "size_cm": [
+      312.0,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Terminal_09",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 26,
+    "vertices": 52,
+    "size_cm": [
+      312.0,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Terminal_10",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 38,
+    "vertices": 76,
+    "size_cm": [
+      312.0,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Terminal_11",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 50,
+    "vertices": 100,
+    "size_cm": [
+      312.0,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Terminal_12",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 62,
+    "vertices": 124,
+    "size_cm": [
+      312.0,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Terminal_13",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 74,
+    "vertices": 148,
+    "size_cm": [
+      312.0,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Terminal_14",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 74,
+    "vertices": 148,
+    "size_cm": [
+      312.0,
+      310.0,
+      300.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_Cell_Terminal_15",
+    "folder": "assets/meshes/building_cells",
+    "triangles": 86,
+    "vertices": 172,
+    "size_cm": [
+      312.0,
+      310.0,
+      360.0
+    ],
+    "tint_slots": [
+      1,
+      3
+    ],
+    "note": ""
+  },
+  {
+    "name": "SM_L3_Road1",
+    "folder": "assets/meshes/levels",
+    "triangles": 12,
+    "vertices": 24,
+    "size_cm": [
+      15000.0,
+      15000.0,
+      10.0
+    ],
+    "tint_slots": [],
+    "note": "Use M_Road"
+  },
+  {
+    "name": "SM_L3_Road2",
+    "folder": "assets/meshes/levels",
+    "triangles": 12,
+    "vertices": 24,
+    "size_cm": [
+      8800.0,
+      11200.0,
+      4.0
+    ],
+    "tint_slots": [],
+    "note": "Use M_Road"
+  },
+  {
+    "name": "SM_L3_Skyline1",
+    "folder": "assets/meshes/levels",
+    "triangles": 708,
+    "vertices": 1416,
+    "size_cm": [
+      40800.0,
+      40800.0,
+      4862.9
+    ],
+    "tint_slots": [],
+    "note": "Use M_Skyline"
+  },
+  {
+    "name": "SM_L3_Static1",
+    "folder": "assets/meshes/levels",
+    "triangles": 4536,
+    "vertices": 5933,
+    "size_cm": [
+      10180.0,
+      11200.0,
+      1300.0
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_L3_Static2",
+    "folder": "assets/meshes/levels",
+    "triangles": 72,
+    "vertices": 144,
+    "size_cm": [
+      80.0,
+      400.0,
+      120.0
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_L3_Static3",
+    "folder": "assets/meshes/levels",
+    "triangles": 72,
+    "vertices": 144,
+    "size_cm": [
+      80.0,
+      400.0,
+      120.0
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_L3_Static4",
+    "folder": "assets/meshes/levels",
+    "triangles": 72,
+    "vertices": 144,
+    "size_cm": [
+      80.0,
+      400.0,
+      120.0
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_Menu_Road1",
+    "folder": "assets/meshes/levels",
+    "triangles": 12,
+    "vertices": 24,
+    "size_cm": [
+      11000.0,
+      1100.0,
+      6.0
+    ],
+    "tint_slots": [],
+    "note": "Use M_Road"
+  },
+  {
+    "name": "SM_Menu_Static1",
+    "folder": "assets/meshes/levels",
+    "triangles": 1608,
+    "vertices": 3216,
+    "size_cm": [
+      11000.0,
+      1800.0,
+      743.0
+    ],
+    "tint_slots": [],
+    "note": ""
+  },
+  {
+    "name": "SM_Menu_Skyline1",
+    "folder": "assets/meshes/levels",
+    "triangles": 708,
+    "vertices": 1416,
+    "size_cm": [
+      37400.0,
+      37400.0,
+      5098.6
+    ],
+    "tint_slots": [],
+    "note": "Use M_Skyline"
+  }
+]

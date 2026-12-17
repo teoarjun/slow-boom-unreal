@@ -1,0 +1,3 @@
+Ultimate Modular Men / Ultimate Modular Women by Quaternius (https://quaternius.com)
+Licence: CC0 1.0 (public domain), downloaded as GLB from https://poly.pizza
+Used by scripts/characters/cast_baker.gd; the game itself loads assets/characters/*.scn

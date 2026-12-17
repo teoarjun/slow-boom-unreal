@@ -1,0 +1,396 @@
+[
+  {
+    "id": "meera",
+    "file": "assets/characters/SK_Meera.glb",
+    "type": "hero",
+    "name": "मीरा",
+    "role": "फ़ील्ड एजेंट",
+    "component_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "triangles": 4016,
+    "height_cm": 188.7,
+    "weapon": {
+      "mesh": "SM_Launcher",
+      "bone": "Chest",
+      "gltf_relative": {
+        "translation_m": [
+          -0.296024233102798,
+          0.166880488395691,
+          0.0385318920016289
+        ],
+        "quaternion_xyzw": [
+          -0.0488581247627735,
+          -0.703717112541199,
+          0.0498376712203026,
+          0.707044064998627
+        ]
+      },
+      "unreal_relative": {
+        "location_cm": [
+          -29.6,
+          3.85,
+          16.69
+        ],
+        "quaternion_xyzw": [
+          0.04886,
+          -0.04984,
+          0.70372,
+          0.70704
+        ]
+      }
+    }
+  },
+  {
+    "id": "veer",
+    "file": "assets/characters/SK_Veer.glb",
+    "type": "hero",
+    "name": "वीर",
+    "role": "विस्फोटक विशेषज्ञ",
+    "component_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "triangles": 5437,
+    "height_cm": 191.6,
+    "weapon": {
+      "mesh": "SM_Launcher",
+      "bone": "Chest",
+      "gltf_relative": {
+        "translation_m": [
+          -0.313866436481476,
+          0.167814135551453,
+          0.0323725715279579
+        ],
+        "quaternion_xyzw": [
+          -0.0504147075116634,
+          -0.703783631324768,
+          0.0488884113729,
+          0.706934869289398
+        ]
+      },
+      "unreal_relative": {
+        "location_cm": [
+          -31.39,
+          3.24,
+          16.78
+        ],
+        "quaternion_xyzw": [
+          0.05041,
+          -0.04889,
+          0.70378,
+          0.70693
+        ]
+      }
+    }
+  },
+  {
+    "id": "tara",
+    "file": "assets/characters/SK_Tara.glb",
+    "type": "hero",
+    "name": "तारा",
+    "role": "ड्रोन पायलट",
+    "component_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "triangles": 3318,
+    "height_cm": 204.4,
+    "weapon": {
+      "mesh": "SM_Launcher",
+      "bone": "Chest",
+      "gltf_relative": {
+        "translation_m": [
+          -0.296024233102798,
+          0.166880488395691,
+          0.0385318920016289
+        ],
+        "quaternion_xyzw": [
+          -0.0488581247627735,
+          -0.703717112541199,
+          0.0498376712203026,
+          0.707044064998627
+        ]
+      },
+      "unreal_relative": {
+        "location_cm": [
+          -29.6,
+          3.85,
+          16.69
+        ],
+        "quaternion_xyzw": [
+          0.04886,
+          -0.04984,
+          0.70372,
+          0.70704
+        ]
+      }
+    }
+  },
+  {
+    "id": "golu",
+    "file": "assets/characters/SK_Golu.glb",
+    "type": "hero",
+    "name": "गोलू",
+    "role": "मैदान का पुराना खिलाड़ी",
+    "component_scale": [
+      1.18,
+      1.18,
+      1.0
+    ],
+    "triangles": 3038,
+    "height_cm": 195.9,
+    "weapon": {
+      "mesh": "SM_Launcher",
+      "bone": "Chest",
+      "gltf_relative": {
+        "translation_m": [
+          -0.266663014888763,
+          0.165133476257324,
+          0.0140451118350029
+        ],
+        "quaternion_xyzw": [
+          -0.0504147075116634,
+          -0.703783631324768,
+          0.0488884113729,
+          0.706934869289398
+        ]
+      },
+      "unreal_relative": {
+        "location_cm": [
+          -26.67,
+          1.4,
+          16.51
+        ],
+        "quaternion_xyzw": [
+          0.05041,
+          -0.04889,
+          0.70378,
+          0.70693
+        ]
+      }
+    }
+  },
+  {
+    "id": "robo",
+    "file": "assets/characters/SK_Robo.glb",
+    "type": "hero",
+    "name": "रोबो-7",
+    "role": "प्रोटोटाइप",
+    "component_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "triangles": 5278,
+    "height_cm": 195.9,
+    "weapon": {
+      "mesh": "SM_Launcher",
+      "bone": "Chest",
+      "gltf_relative": {
+        "translation_m": [
+          -0.313866436481476,
+          0.167814135551453,
+          0.0323725715279579
+        ],
+        "quaternion_xyzw": [
+          -0.0504147075116634,
+          -0.703783631324768,
+          0.0488884113729,
+          0.706934869289398
+        ]
+      },
+      "unreal_relative": {
+        "location_cm": [
+          -31.39,
+          3.24,
+          16.78
+        ],
+        "quaternion_xyzw": [
+          0.05041,
+          -0.04889,
+          0.70378,
+          0.70693
+        ]
+      }
+    }
+  },
+  {
+    "id": "goon_a",
+    "file": "assets/characters/SK_GoonA.glb",
+    "type": "goon",
+    "name": "गुंडा",
+    "role": "",
+    "component_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "triangles": 3090,
+    "height_cm": 206.0,
+    "weapon": {
+      "mesh": "SM_Rifle",
+      "bone": "Wrist_R",
+      "gltf_relative": {
+        "translation_m": [
+          -0.0909031629562378,
+          -0.0468242168426514,
+          0.00664296746253967
+        ],
+        "quaternion_xyzw": [
+          0.192503288388252,
+          -0.0613493174314499,
+          0.884848475456238,
+          0.419787973165512
+        ]
+      },
+      "unreal_relative": {
+        "location_cm": [
+          -9.09,
+          0.66,
+          -4.68
+        ],
+        "quaternion_xyzw": [
+          -0.1925,
+          -0.88485,
+          0.06135,
+          0.41979
+        ]
+      }
+    }
+  },
+  {
+    "id": "goon_b",
+    "file": "assets/characters/SK_GoonB.glb",
+    "type": "goon",
+    "name": "पहलवान",
+    "role": "",
+    "component_scale": [
+      1.22,
+      1.22,
+      1.0
+    ],
+    "triangles": 3680,
+    "height_cm": 192.5,
+    "weapon": {
+      "mesh": "SM_Rifle",
+      "bone": "Wrist_R",
+      "gltf_relative": {
+        "translation_m": [
+          -0.0867631435394287,
+          -0.0523248314857483,
+          -0.00837826728820801
+        ],
+        "quaternion_xyzw": [
+          0.192743852734566,
+          -0.144490033388138,
+          0.88979583978653,
+          0.387602627277374
+        ]
+      },
+      "unreal_relative": {
+        "location_cm": [
+          -8.68,
+          -0.84,
+          -5.23
+        ],
+        "quaternion_xyzw": [
+          -0.19274,
+          -0.8898,
+          0.14449,
+          0.3876
+        ]
+      }
+    }
+  },
+  {
+    "id": "goon_c",
+    "file": "assets/characters/SK_GoonC.glb",
+    "type": "goon",
+    "name": "चश्मा",
+    "role": "",
+    "component_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "triangles": 3876,
+    "height_cm": 190.7,
+    "weapon": {
+      "mesh": "SM_Rifle",
+      "bone": "Wrist_R",
+      "gltf_relative": {
+        "translation_m": [
+          -0.0909031629562378,
+          -0.0468242168426514,
+          0.00664296746253967
+        ],
+        "quaternion_xyzw": [
+          0.192503288388252,
+          -0.0613493174314499,
+          0.884848475456238,
+          0.419787973165512
+        ]
+      },
+      "unreal_relative": {
+        "location_cm": [
+          -9.09,
+          0.66,
+          -4.68
+        ],
+        "quaternion_xyzw": [
+          -0.1925,
+          -0.88485,
+          0.06135,
+          0.41979
+        ]
+      }
+    }
+  },
+  {
+    "id": "guest_a",
+    "file": "assets/characters/SK_GuestA.glb",
+    "type": "hostage",
+    "name": "यात्री",
+    "role": "",
+    "component_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "triangles": 3396,
+    "height_cm": 188.6
+  },
+  {
+    "id": "guest_b",
+    "file": "assets/characters/SK_GuestB.glb",
+    "type": "hostage",
+    "name": "पायलट",
+    "role": "",
+    "component_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "triangles": 3806,
+    "height_cm": 191.5
+  },
+  {
+    "id": "guest_c",
+    "file": "assets/characters/SK_GuestC.glb",
+    "type": "hostage",
+    "name": "चाचा",
+    "role": "",
+    "component_scale": [
+      1.1,
+      1.1,
+      1.0
+    ],
+    "triangles": 3282,
+    "height_cm": 191.2
+  }
+]

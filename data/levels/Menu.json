@@ -1,0 +1,2501 @@
+{
+  "name": "Menu",
+  "units": "cm, Unreal axes (X forward, Y right, Z up), yaw in degrees",
+  "meshes": [
+    {
+      "mesh": "SM_Menu_Road1",
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "mesh": "SM_Menu_Static1",
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "mesh": "SM_Gate_Stonework",
+      "location": [
+        5800.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "mesh": "SM_Gate_Doors",
+      "location": [
+        5800.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "mesh": "SM_Menu_Skyline1",
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "mesh": "SM_Car",
+      "location": [
+        175.0,
+        235.0,
+        5.0
+      ],
+      "yaw": -146.1,
+      "paint": "ff5a4a"
+    }
+  ],
+  "buildings": [
+    {
+      "location": [
+        200.0,
+        -1200.0,
+        0.0
+      ],
+      "yaw": -90.0,
+      "cells_wide": 2,
+      "floors": 3,
+      "cells_deep": 2,
+      "wall": "ffb84a",
+      "trim": "ffe6b5",
+      "awning": "9b4dca",
+      "sign": "अमृत चहा",
+      "glass": false,
+      "tiled_roof": false,
+      "cells": [
+        [
+          0,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          0,
+          0,
+          1,
+          "SM_Cell_Shop_02",
+          "SM_CellDetail_Shop_03"
+        ],
+        [
+          0,
+          1,
+          0,
+          "SM_Cell_Back_02",
+          null
+        ],
+        [
+          0,
+          1,
+          1,
+          "SM_Cell_Window_36",
+          "SM_CellDetail_Window_03"
+        ],
+        [
+          0,
+          2,
+          0,
+          "SM_Cell_Back_11",
+          null
+        ],
+        [
+          0,
+          2,
+          1,
+          "SM_Cell_Window_51",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          1,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          1,
+          0,
+          1,
+          "SM_Cell_Shop_04",
+          "SM_CellDetail_Shop_05"
+        ],
+        [
+          1,
+          1,
+          0,
+          "SM_Cell_Back_06",
+          null
+        ],
+        [
+          1,
+          1,
+          1,
+          "SM_Cell_Window_33",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          1,
+          2,
+          0,
+          "SM_Cell_Back_17",
+          null
+        ],
+        [
+          1,
+          2,
+          1,
+          "SM_Cell_Window_52",
+          "SM_CellDetail_Window_03"
+        ]
+      ],
+      "sign_light": "ff6a5a"
+    },
+    {
+      "location": [
+        1020.0,
+        -1200.0,
+        0.0
+      ],
+      "yaw": -90.0,
+      "cells_wide": 3,
+      "floors": 4,
+      "cells_deep": 2,
+      "wall": "ffd96a",
+      "trim": "ffe6b5",
+      "awning": "f0433f",
+      "sign": "मिठाई घर",
+      "glass": false,
+      "tiled_roof": false,
+      "cells": [
+        [
+          0,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          0,
+          0,
+          1,
+          "SM_Cell_Shop_01",
+          "SM_CellDetail_Shop_01"
+        ],
+        [
+          0,
+          1,
+          0,
+          "SM_Cell_Back_02",
+          null
+        ],
+        [
+          0,
+          1,
+          1,
+          "SM_Cell_Window_01",
+          "SM_CellDetail_Window_01"
+        ],
+        [
+          0,
+          2,
+          0,
+          "SM_Cell_Back_02",
+          null
+        ],
+        [
+          0,
+          2,
+          1,
+          "SM_Cell_Window_02",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          0,
+          3,
+          0,
+          "SM_Cell_Back_15",
+          null
+        ],
+        [
+          0,
+          3,
+          1,
+          "SM_Cell_Window_61",
+          "SM_CellDetail_Window_01"
+        ],
+        [
+          1,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          1,
+          0,
+          1,
+          "SM_Cell_Shop_01",
+          "SM_CellDetail_Shop_02"
+        ],
+        [
+          1,
+          1,
+          0,
+          "SM_Cell_Back_04",
+          null
+        ],
+        [
+          1,
+          1,
+          1,
+          "SM_Cell_Window_04",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          1,
+          2,
+          0,
+          "SM_Cell_Back_04",
+          null
+        ],
+        [
+          1,
+          2,
+          1,
+          "SM_Cell_Window_05",
+          "SM_CellDetail_Window_01"
+        ],
+        [
+          1,
+          3,
+          0,
+          "SM_Cell_Back_18",
+          null
+        ],
+        [
+          1,
+          3,
+          1,
+          "SM_Cell_Window_62",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          2,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          2,
+          0,
+          1,
+          "SM_Cell_Shop_02",
+          "SM_CellDetail_Shop_03"
+        ],
+        [
+          2,
+          1,
+          0,
+          "SM_Cell_Back_06",
+          null
+        ],
+        [
+          2,
+          1,
+          1,
+          "SM_Cell_Window_07",
+          "SM_CellDetail_Window_01"
+        ],
+        [
+          2,
+          2,
+          0,
+          "SM_Cell_Back_06",
+          null
+        ],
+        [
+          2,
+          2,
+          1,
+          "SM_Cell_Window_08",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          2,
+          3,
+          0,
+          "SM_Cell_Back_12",
+          null
+        ],
+        [
+          2,
+          3,
+          1,
+          "SM_Cell_Window_63",
+          "SM_CellDetail_Window_01"
+        ]
+      ],
+      "sign_light": "ff6a5a"
+    },
+    {
+      "location": [
+        1840.0,
+        -1200.0,
+        0.0
+      ],
+      "yaw": -90.0,
+      "cells_wide": 2,
+      "floors": 4,
+      "cells_deep": 2,
+      "wall": "74b3f2",
+      "trim": "fff4dc",
+      "awning": "9b4dca",
+      "sign": "लस्सी वाला",
+      "glass": false,
+      "tiled_roof": false,
+      "cells": [
+        [
+          0,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          0,
+          0,
+          1,
+          "SM_Cell_Shop_01",
+          "SM_CellDetail_Shop_02"
+        ],
+        [
+          0,
+          1,
+          0,
+          "SM_Cell_Back_02",
+          null
+        ],
+        [
+          0,
+          1,
+          1,
+          "SM_Cell_Window_01",
+          "SM_CellDetail_Window_01"
+        ],
+        [
+          0,
+          2,
+          0,
+          "SM_Cell_Back_02",
+          null
+        ],
+        [
+          0,
+          2,
+          1,
+          "SM_Cell_Window_13",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          0,
+          3,
+          0,
+          "SM_Cell_Back_11",
+          null
+        ],
+        [
+          0,
+          3,
+          1,
+          "SM_Cell_Window_14",
+          "SM_CellDetail_Window_01"
+        ],
+        [
+          1,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          1,
+          0,
+          1,
+          "SM_Cell_Shop_02",
+          "SM_CellDetail_Shop_03"
+        ],
+        [
+          1,
+          1,
+          0,
+          "SM_Cell_Back_06",
+          null
+        ],
+        [
+          1,
+          1,
+          1,
+          "SM_Cell_Window_08",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          1,
+          2,
+          0,
+          "SM_Cell_Back_06",
+          null
+        ],
+        [
+          1,
+          2,
+          1,
+          "SM_Cell_Window_07",
+          "SM_CellDetail_Window_01"
+        ],
+        [
+          1,
+          3,
+          0,
+          "SM_Cell_Back_12",
+          null
+        ],
+        [
+          1,
+          3,
+          1,
+          "SM_Cell_Window_15",
+          "SM_CellDetail_Window_02"
+        ]
+      ],
+      "sign_light": "62e6e8"
+    },
+    {
+      "location": [
+        2660.0,
+        -1200.0,
+        0.0
+      ],
+      "yaw": -90.0,
+      "cells_wide": 3,
+      "floors": 2,
+      "cells_deep": 2,
+      "wall": "ff8f6b",
+      "trim": "fff4dc",
+      "awning": "f0433f",
+      "sign": "साडी सेंटर",
+      "glass": false,
+      "tiled_roof": false,
+      "cells": [
+        [
+          0,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          0,
+          0,
+          1,
+          "SM_Cell_Shop_04",
+          "SM_CellDetail_Shop_06"
+        ],
+        [
+          0,
+          1,
+          0,
+          "SM_Cell_Back_15",
+          null
+        ],
+        [
+          0,
+          1,
+          1,
+          "SM_Cell_Window_61",
+          "SM_CellDetail_Window_01"
+        ],
+        [
+          1,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          1,
+          0,
+          1,
+          "SM_Cell_Shop_02",
+          "SM_CellDetail_Shop_03"
+        ],
+        [
+          1,
+          1,
+          0,
+          "SM_Cell_Back_18",
+          null
+        ],
+        [
+          1,
+          1,
+          1,
+          "SM_Cell_Window_62",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          2,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          2,
+          0,
+          1,
+          "SM_Cell_Shop_01",
+          "SM_CellDetail_Shop_01"
+        ],
+        [
+          2,
+          1,
+          0,
+          "SM_Cell_Back_12",
+          null
+        ],
+        [
+          2,
+          1,
+          1,
+          "SM_Cell_Window_63",
+          "SM_CellDetail_Window_01"
+        ]
+      ],
+      "sign_light": "62e6e8"
+    },
+    {
+      "location": [
+        3480.0,
+        -1200.0,
+        0.0
+      ],
+      "yaw": -90.0,
+      "cells_wide": 2,
+      "floors": 2,
+      "cells_deep": 2,
+      "wall": "8bd47a",
+      "trim": "fff4dc",
+      "awning": "3b78e0",
+      "sign": "उसाचा रस",
+      "glass": false,
+      "tiled_roof": true,
+      "cells": [
+        [
+          0,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          0,
+          0,
+          1,
+          "SM_Cell_Shop_04",
+          "SM_CellDetail_Shop_05"
+        ],
+        [
+          0,
+          1,
+          0,
+          "SM_Cell_Back_03",
+          null
+        ],
+        [
+          0,
+          1,
+          1,
+          "SM_Cell_Window_03",
+          "SM_CellDetail_Window_01"
+        ],
+        [
+          1,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          1,
+          0,
+          1,
+          "SM_Cell_Shop_04",
+          "SM_CellDetail_Shop_06"
+        ],
+        [
+          1,
+          1,
+          0,
+          "SM_Cell_Back_14",
+          null
+        ],
+        [
+          1,
+          1,
+          1,
+          "SM_Cell_Window_21",
+          "SM_CellDetail_Window_02"
+        ]
+      ],
+      "sign_light": "ff6a5a"
+    },
+    {
+      "location": [
+        4300.0,
+        -1200.0,
+        0.0
+      ],
+      "yaw": -90.0,
+      "cells_wide": 3,
+      "floors": 4,
+      "cells_deep": 2,
+      "wall": "ffb84a",
+      "trim": "f3f0ff",
+      "awning": "3b78e0",
+      "sign": "वडापाव",
+      "glass": false,
+      "tiled_roof": true,
+      "cells": [
+        [
+          0,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          0,
+          0,
+          1,
+          "SM_Cell_Shop_03",
+          "SM_CellDetail_Shop_04"
+        ],
+        [
+          0,
+          1,
+          0,
+          "SM_Cell_Back_02",
+          null
+        ],
+        [
+          0,
+          1,
+          1,
+          "SM_Cell_Window_36",
+          "SM_CellDetail_Window_03"
+        ],
+        [
+          0,
+          2,
+          0,
+          "SM_Cell_Back_02",
+          null
+        ],
+        [
+          0,
+          2,
+          1,
+          "SM_Cell_Window_40",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          0,
+          3,
+          0,
+          "SM_Cell_Back_08",
+          null
+        ],
+        [
+          0,
+          3,
+          1,
+          "SM_Cell_Window_10",
+          "SM_CellDetail_Window_01"
+        ],
+        [
+          1,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          1,
+          0,
+          1,
+          "SM_Cell_Shop_03",
+          "SM_CellDetail_Shop_07"
+        ],
+        [
+          1,
+          1,
+          0,
+          "SM_Cell_Back_04",
+          null
+        ],
+        [
+          1,
+          1,
+          1,
+          "SM_Cell_Window_37",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          1,
+          2,
+          0,
+          "SM_Cell_Back_04",
+          null
+        ],
+        [
+          1,
+          2,
+          1,
+          "SM_Cell_Window_38",
+          "SM_CellDetail_Window_03"
+        ],
+        [
+          1,
+          3,
+          0,
+          "SM_Cell_Back_09",
+          null
+        ],
+        [
+          1,
+          3,
+          1,
+          "SM_Cell_Window_11",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          2,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          2,
+          0,
+          1,
+          "SM_Cell_Shop_02",
+          "SM_CellDetail_Shop_03"
+        ],
+        [
+          2,
+          1,
+          0,
+          "SM_Cell_Back_06",
+          null
+        ],
+        [
+          2,
+          1,
+          1,
+          "SM_Cell_Window_24",
+          "SM_CellDetail_Window_03"
+        ],
+        [
+          2,
+          2,
+          0,
+          "SM_Cell_Back_06",
+          null
+        ],
+        [
+          2,
+          2,
+          1,
+          "SM_Cell_Window_39",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          2,
+          3,
+          0,
+          "SM_Cell_Back_10",
+          null
+        ],
+        [
+          2,
+          3,
+          1,
+          "SM_Cell_Window_12",
+          "SM_CellDetail_Window_03"
+        ]
+      ],
+      "sign_light": "ffa64d"
+    },
+    {
+      "location": [
+        5120.0,
+        -1200.0,
+        0.0
+      ],
+      "yaw": -90.0,
+      "cells_wide": 2,
+      "floors": 4,
+      "cells_deep": 2,
+      "wall": "58cdc4",
+      "trim": "ffffff",
+      "awning": "17a398",
+      "sign": "सायकल मार्ट",
+      "glass": false,
+      "tiled_roof": true,
+      "cells": [
+        [
+          0,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          0,
+          0,
+          1,
+          "SM_Cell_Shop_03",
+          "SM_CellDetail_Shop_04"
+        ],
+        [
+          0,
+          1,
+          0,
+          "SM_Cell_Back_02",
+          null
+        ],
+        [
+          0,
+          1,
+          1,
+          "SM_Cell_Window_36",
+          "SM_CellDetail_Window_03"
+        ],
+        [
+          0,
+          2,
+          0,
+          "SM_Cell_Back_02",
+          null
+        ],
+        [
+          0,
+          2,
+          1,
+          "SM_Cell_Window_40",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          0,
+          3,
+          0,
+          "SM_Cell_Back_08",
+          null
+        ],
+        [
+          0,
+          3,
+          1,
+          "SM_Cell_Window_10",
+          "SM_CellDetail_Window_01"
+        ],
+        [
+          1,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          1,
+          0,
+          1,
+          "SM_Cell_Shop_03",
+          "SM_CellDetail_Shop_07"
+        ],
+        [
+          1,
+          1,
+          0,
+          "SM_Cell_Back_06",
+          null
+        ],
+        [
+          1,
+          1,
+          1,
+          "SM_Cell_Window_39",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          1,
+          2,
+          0,
+          "SM_Cell_Back_06",
+          null
+        ],
+        [
+          1,
+          2,
+          1,
+          "SM_Cell_Window_24",
+          "SM_CellDetail_Window_03"
+        ],
+        [
+          1,
+          3,
+          0,
+          "SM_Cell_Back_10",
+          null
+        ],
+        [
+          1,
+          3,
+          1,
+          "SM_Cell_Window_43",
+          "SM_CellDetail_Window_02"
+        ]
+      ],
+      "sign_light": "ff6a5a"
+    },
+    {
+      "location": [
+        200.0,
+        1200.0,
+        0.0
+      ],
+      "yaw": 90.0,
+      "cells_wide": 2,
+      "floors": 4,
+      "cells_deep": 2,
+      "wall": "58cdc4",
+      "trim": "fff4dc",
+      "awning": "9b4dca",
+      "sign": "सायकल मार्ट",
+      "glass": false,
+      "tiled_roof": true,
+      "cells": [
+        [
+          0,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          0,
+          0,
+          1,
+          "SM_Cell_Shop_03",
+          "SM_CellDetail_Shop_04"
+        ],
+        [
+          0,
+          1,
+          0,
+          "SM_Cell_Back_02",
+          null
+        ],
+        [
+          0,
+          1,
+          1,
+          "SM_Cell_Window_36",
+          "SM_CellDetail_Window_03"
+        ],
+        [
+          0,
+          2,
+          0,
+          "SM_Cell_Back_02",
+          null
+        ],
+        [
+          0,
+          2,
+          1,
+          "SM_Cell_Window_40",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          0,
+          3,
+          0,
+          "SM_Cell_Back_08",
+          null
+        ],
+        [
+          0,
+          3,
+          1,
+          "SM_Cell_Window_10",
+          "SM_CellDetail_Window_01"
+        ],
+        [
+          1,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          1,
+          0,
+          1,
+          "SM_Cell_Shop_03",
+          "SM_CellDetail_Shop_07"
+        ],
+        [
+          1,
+          1,
+          0,
+          "SM_Cell_Back_06",
+          null
+        ],
+        [
+          1,
+          1,
+          1,
+          "SM_Cell_Window_39",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          1,
+          2,
+          0,
+          "SM_Cell_Back_06",
+          null
+        ],
+        [
+          1,
+          2,
+          1,
+          "SM_Cell_Window_24",
+          "SM_CellDetail_Window_03"
+        ],
+        [
+          1,
+          3,
+          0,
+          "SM_Cell_Back_10",
+          null
+        ],
+        [
+          1,
+          3,
+          1,
+          "SM_Cell_Window_43",
+          "SM_CellDetail_Window_02"
+        ]
+      ],
+      "sign_light": "ff6a5a"
+    },
+    {
+      "location": [
+        1020.0,
+        1200.0,
+        0.0
+      ],
+      "yaw": 90.0,
+      "cells_wide": 3,
+      "floors": 3,
+      "cells_deep": 2,
+      "wall": "ff9ebb",
+      "trim": "ffe6b5",
+      "awning": "17a398",
+      "sign": "चप्पल सेंटर",
+      "glass": false,
+      "tiled_roof": true,
+      "cells": [
+        [
+          0,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          0,
+          0,
+          1,
+          "SM_Cell_Shop_01",
+          "SM_CellDetail_Shop_01"
+        ],
+        [
+          0,
+          1,
+          0,
+          "SM_Cell_Back_02",
+          null
+        ],
+        [
+          0,
+          1,
+          1,
+          "SM_Cell_Window_01",
+          "SM_CellDetail_Window_01"
+        ],
+        [
+          0,
+          2,
+          0,
+          "SM_Cell_Back_03",
+          null
+        ],
+        [
+          0,
+          2,
+          1,
+          "SM_Cell_Window_60",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          1,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          1,
+          0,
+          1,
+          "SM_Cell_Shop_01",
+          "SM_CellDetail_Shop_02"
+        ],
+        [
+          1,
+          1,
+          0,
+          "SM_Cell_Back_04",
+          null
+        ],
+        [
+          1,
+          1,
+          1,
+          "SM_Cell_Window_04",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          1,
+          2,
+          0,
+          "SM_Cell_Back_19",
+          null
+        ],
+        [
+          1,
+          2,
+          1,
+          "SM_Cell_Window_58",
+          "SM_CellDetail_Window_01"
+        ],
+        [
+          2,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          2,
+          0,
+          1,
+          "SM_Cell_Shop_02",
+          "SM_CellDetail_Shop_03"
+        ],
+        [
+          2,
+          1,
+          0,
+          "SM_Cell_Back_06",
+          null
+        ],
+        [
+          2,
+          1,
+          1,
+          "SM_Cell_Window_07",
+          "SM_CellDetail_Window_01"
+        ],
+        [
+          2,
+          2,
+          0,
+          "SM_Cell_Back_07",
+          null
+        ],
+        [
+          2,
+          2,
+          1,
+          "SM_Cell_Window_59",
+          "SM_CellDetail_Window_02"
+        ]
+      ],
+      "sign_light": "ff6a5a"
+    },
+    {
+      "location": [
+        1840.0,
+        1200.0,
+        0.0
+      ],
+      "yaw": 90.0,
+      "cells_wide": 2,
+      "floors": 2,
+      "cells_deep": 2,
+      "wall": "ff8f6b",
+      "trim": "fff4dc",
+      "awning": "3b78e0",
+      "sign": "पुस्तकालय",
+      "glass": false,
+      "tiled_roof": true,
+      "cells": [
+        [
+          0,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          0,
+          0,
+          1,
+          "SM_Cell_Shop_01",
+          "SM_CellDetail_Shop_01"
+        ],
+        [
+          0,
+          1,
+          0,
+          "SM_Cell_Back_08",
+          null
+        ],
+        [
+          0,
+          1,
+          1,
+          "SM_Cell_Window_10",
+          "SM_CellDetail_Window_01"
+        ],
+        [
+          1,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          1,
+          0,
+          1,
+          "SM_Cell_Shop_01",
+          "SM_CellDetail_Shop_02"
+        ],
+        [
+          1,
+          1,
+          0,
+          "SM_Cell_Back_07",
+          null
+        ],
+        [
+          1,
+          1,
+          1,
+          "SM_Cell_Window_59",
+          "SM_CellDetail_Window_02"
+        ]
+      ],
+      "sign_light": "ffa64d"
+    },
+    {
+      "location": [
+        2660.0,
+        1200.0,
+        0.0
+      ],
+      "yaw": 90.0,
+      "cells_wide": 3,
+      "floors": 4,
+      "cells_deep": 2,
+      "wall": "8bd47a",
+      "trim": "ffffff",
+      "awning": "f0433f",
+      "sign": "किराणा",
+      "glass": false,
+      "tiled_roof": false,
+      "cells": [
+        [
+          0,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          0,
+          0,
+          1,
+          "SM_Cell_Shop_03",
+          "SM_CellDetail_Shop_04"
+        ],
+        [
+          0,
+          1,
+          0,
+          "SM_Cell_Back_02",
+          null
+        ],
+        [
+          0,
+          1,
+          1,
+          "SM_Cell_Window_36",
+          "SM_CellDetail_Window_03"
+        ],
+        [
+          0,
+          2,
+          0,
+          "SM_Cell_Back_02",
+          null
+        ],
+        [
+          0,
+          2,
+          1,
+          "SM_Cell_Window_40",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          0,
+          3,
+          0,
+          "SM_Cell_Back_11",
+          null
+        ],
+        [
+          0,
+          3,
+          1,
+          "SM_Cell_Window_44",
+          "SM_CellDetail_Window_01"
+        ],
+        [
+          1,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          1,
+          0,
+          1,
+          "SM_Cell_Shop_03",
+          "SM_CellDetail_Shop_07"
+        ],
+        [
+          1,
+          1,
+          0,
+          "SM_Cell_Back_04",
+          null
+        ],
+        [
+          1,
+          1,
+          1,
+          "SM_Cell_Window_37",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          1,
+          2,
+          0,
+          "SM_Cell_Back_04",
+          null
+        ],
+        [
+          1,
+          2,
+          1,
+          "SM_Cell_Window_38",
+          "SM_CellDetail_Window_03"
+        ],
+        [
+          1,
+          3,
+          0,
+          "SM_Cell_Back_16",
+          null
+        ],
+        [
+          1,
+          3,
+          1,
+          "SM_Cell_Window_45",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          2,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          2,
+          0,
+          1,
+          "SM_Cell_Shop_02",
+          "SM_CellDetail_Shop_03"
+        ],
+        [
+          2,
+          1,
+          0,
+          "SM_Cell_Back_06",
+          null
+        ],
+        [
+          2,
+          1,
+          1,
+          "SM_Cell_Window_24",
+          "SM_CellDetail_Window_03"
+        ],
+        [
+          2,
+          2,
+          0,
+          "SM_Cell_Back_06",
+          null
+        ],
+        [
+          2,
+          2,
+          1,
+          "SM_Cell_Window_39",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          2,
+          3,
+          0,
+          "SM_Cell_Back_12",
+          null
+        ],
+        [
+          2,
+          3,
+          1,
+          "SM_Cell_Window_30",
+          "SM_CellDetail_Window_03"
+        ]
+      ],
+      "sign_light": "ffa64d"
+    },
+    {
+      "location": [
+        3480.0,
+        1200.0,
+        0.0
+      ],
+      "yaw": 90.0,
+      "cells_wide": 2,
+      "floors": 3,
+      "cells_deep": 2,
+      "wall": "74b3f2",
+      "trim": "fff4dc",
+      "awning": "3b78e0",
+      "sign": "मिसळ हाऊस",
+      "glass": false,
+      "tiled_roof": true,
+      "cells": [
+        [
+          0,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          0,
+          0,
+          1,
+          "SM_Cell_Shop_02",
+          "SM_CellDetail_Shop_03"
+        ],
+        [
+          0,
+          1,
+          0,
+          "SM_Cell_Back_02",
+          null
+        ],
+        [
+          0,
+          1,
+          1,
+          "SM_Cell_Window_16",
+          "SM_CellDetail_Window_01"
+        ],
+        [
+          0,
+          2,
+          0,
+          "SM_Cell_Back_03",
+          null
+        ],
+        [
+          0,
+          2,
+          1,
+          "SM_Cell_Window_60",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          1,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          1,
+          0,
+          1,
+          "SM_Cell_Shop_01",
+          "SM_CellDetail_Shop_01"
+        ],
+        [
+          1,
+          1,
+          0,
+          "SM_Cell_Back_06",
+          null
+        ],
+        [
+          1,
+          1,
+          1,
+          "SM_Cell_Window_08",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          1,
+          2,
+          0,
+          "SM_Cell_Back_14",
+          null
+        ],
+        [
+          1,
+          2,
+          1,
+          "SM_Cell_Window_27",
+          "SM_CellDetail_Window_01"
+        ]
+      ],
+      "sign_light": "ffa64d"
+    },
+    {
+      "location": [
+        4300.0,
+        1200.0,
+        0.0
+      ],
+      "yaw": 90.0,
+      "cells_wide": 3,
+      "floors": 4,
+      "cells_deep": 2,
+      "wall": "58cdc4",
+      "trim": "ffffff",
+      "awning": "9b4dca",
+      "sign": "फूल भंडार",
+      "glass": false,
+      "tiled_roof": true,
+      "cells": [
+        [
+          0,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          0,
+          0,
+          1,
+          "SM_Cell_Shop_02",
+          "SM_CellDetail_Shop_03"
+        ],
+        [
+          0,
+          1,
+          0,
+          "SM_Cell_Back_02",
+          null
+        ],
+        [
+          0,
+          1,
+          1,
+          "SM_Cell_Window_36",
+          "SM_CellDetail_Window_03"
+        ],
+        [
+          0,
+          2,
+          0,
+          "SM_Cell_Back_02",
+          null
+        ],
+        [
+          0,
+          2,
+          1,
+          "SM_Cell_Window_13",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          0,
+          3,
+          0,
+          "SM_Cell_Back_08",
+          null
+        ],
+        [
+          0,
+          3,
+          1,
+          "SM_Cell_Window_10",
+          "SM_CellDetail_Window_01"
+        ],
+        [
+          1,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          1,
+          0,
+          1,
+          "SM_Cell_Shop_03",
+          "SM_CellDetail_Shop_04"
+        ],
+        [
+          1,
+          1,
+          0,
+          "SM_Cell_Back_04",
+          null
+        ],
+        [
+          1,
+          1,
+          1,
+          "SM_Cell_Window_37",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          1,
+          2,
+          0,
+          "SM_Cell_Back_04",
+          null
+        ],
+        [
+          1,
+          2,
+          1,
+          "SM_Cell_Window_38",
+          "SM_CellDetail_Window_03"
+        ],
+        [
+          1,
+          3,
+          0,
+          "SM_Cell_Back_19",
+          null
+        ],
+        [
+          1,
+          3,
+          1,
+          "SM_Cell_Window_54",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          2,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          2,
+          0,
+          1,
+          "SM_Cell_Shop_03",
+          "SM_CellDetail_Shop_07"
+        ],
+        [
+          2,
+          1,
+          0,
+          "SM_Cell_Back_06",
+          null
+        ],
+        [
+          2,
+          1,
+          1,
+          "SM_Cell_Window_24",
+          "SM_CellDetail_Window_03"
+        ],
+        [
+          2,
+          2,
+          0,
+          "SM_Cell_Back_06",
+          null
+        ],
+        [
+          2,
+          2,
+          1,
+          "SM_Cell_Window_39",
+          "SM_CellDetail_Window_02"
+        ],
+        [
+          2,
+          3,
+          0,
+          "SM_Cell_Back_10",
+          null
+        ],
+        [
+          2,
+          3,
+          1,
+          "SM_Cell_Window_12",
+          "SM_CellDetail_Window_03"
+        ]
+      ],
+      "sign_light": "ffa64d"
+    },
+    {
+      "location": [
+        5120.0,
+        1200.0,
+        0.0
+      ],
+      "yaw": 90.0,
+      "cells_wide": 2,
+      "floors": 2,
+      "cells_deep": 2,
+      "wall": "ff9ebb",
+      "trim": "f3f0ff",
+      "awning": "9b4dca",
+      "sign": "अमृत चहा",
+      "glass": false,
+      "tiled_roof": true,
+      "cells": [
+        [
+          0,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          0,
+          0,
+          1,
+          "SM_Cell_Shop_04",
+          "SM_CellDetail_Shop_05"
+        ],
+        [
+          0,
+          1,
+          0,
+          "SM_Cell_Back_03",
+          null
+        ],
+        [
+          0,
+          1,
+          1,
+          "SM_Cell_Window_03",
+          "SM_CellDetail_Window_01"
+        ],
+        [
+          1,
+          0,
+          0,
+          "SM_Cell_Back_01",
+          null
+        ],
+        [
+          1,
+          0,
+          1,
+          "SM_Cell_Shop_04",
+          "SM_CellDetail_Shop_06"
+        ],
+        [
+          1,
+          1,
+          0,
+          "SM_Cell_Back_14",
+          null
+        ],
+        [
+          1,
+          1,
+          1,
+          "SM_Cell_Window_21",
+          "SM_CellDetail_Window_02"
+        ]
+      ],
+      "sign_light": "ff6a5a"
+    }
+  ],
+  "vehicles": [],
+  "goons": [],
+  "hostages": [],
+  "props": {
+    "SM_StreetLamp": [
+      {
+        "location": [
+          600.0,
+          -570.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          1700.0,
+          -570.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          2800.0,
+          -570.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          3900.0,
+          -570.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          5000.0,
+          -570.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          1000.0,
+          570.0,
+          0.0
+        ],
+        "yaw": 90.0
+      },
+      {
+        "location": [
+          2100.0,
+          570.0,
+          0.0
+        ],
+        "yaw": 90.0
+      },
+      {
+        "location": [
+          3200.0,
+          570.0,
+          0.0
+        ],
+        "yaw": 90.0
+      },
+      {
+        "location": [
+          4300.0,
+          570.0,
+          0.0
+        ],
+        "yaw": 90.0
+      },
+      {
+        "location": [
+          5400.0,
+          570.0,
+          0.0
+        ],
+        "yaw": 90.0
+      }
+    ],
+    "SM_Kerb": [
+      {
+        "location": [
+          -200.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          200.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          600.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          1000.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          1400.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          1800.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          2200.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          2600.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          3000.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          3400.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          3800.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          4200.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          4600.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          5000.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          5400.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          5800.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          6200.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          6600.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          7000.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          7400.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          7800.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          8200.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          8600.0,
+          -550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          -200.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          200.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          600.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          1000.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          1400.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          1800.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          2200.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          2600.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          3000.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          3400.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          3800.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          4200.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          4600.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          5000.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          5400.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          5800.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          6200.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          6600.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          7000.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          7400.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          7800.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          8200.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      },
+      {
+        "location": [
+          8600.0,
+          550.0,
+          0.0
+        ],
+        "yaw": -90.0
+      }
+    ],
+    "SM_RoadDash": [
+      {
+        "location": [
+          300.0,
+          0.0,
+          0.0
+        ],
+        "yaw": 180.0
+      },
+      {
+        "location": [
+          900.0,
+          0.0,
+          0.0
+        ],
+        "yaw": 180.0
+      },
+      {
+        "location": [
+          1500.0,
+          0.0,
+          0.0
+        ],
+        "yaw": 180.0
+      },
+      {
+        "location": [
+          2100.0,
+          0.0,
+          0.0
+        ],
+        "yaw": 180.0
+      },
+      {
+        "location": [
+          2700.0,
+          0.0,
+          0.0
+        ],
+        "yaw": 180.0
+      },
+      {
+        "location": [
+          3300.0,
+          0.0,
+          0.0
+        ],
+        "yaw": 180.0
+      },
+      {
+        "location": [
+          3900.0,
+          0.0,
+          0.0
+        ],
+        "yaw": 180.0
+      },
+      {
+        "location": [
+          4500.0,
+          0.0,
+          0.0
+        ],
+        "yaw": 180.0
+      },
+      {
+        "location": [
+          5100.0,
+          0.0,
+          0.0
+        ],
+        "yaw": 180.0
+      },
+      {
+        "location": [
+          5700.0,
+          0.0,
+          0.0
+        ],
+        "yaw": 180.0
+      },
+      {
+        "location": [
+          6300.0,
+          0.0,
+          0.0
+        ],
+        "yaw": 180.0
+      },
+      {
+        "location": [
+          6900.0,
+          0.0,
+          0.0
+        ],
+        "yaw": 180.0
+      },
+      {
+        "location": [
+          7500.0,
+          0.0,
+          0.0
+        ],
+        "yaw": 180.0
+      }
+    ],
+    "SM_ChaiStall": [
+      {
+        "location": [
+          700.0,
+          -690.0,
+          0.0
+        ],
+        "yaw": -90.0
+      }
+    ],
+    "SM_FruitCart": [
+      {
+        "location": [
+          1900.0,
+          -690.0,
+          0.0
+        ],
+        "yaw": -90.0
+      }
+    ],
+    "SM_Tree": [
+      {
+        "location": [
+          1300.0,
+          -740.0,
+          0.0
+        ],
+        "yaw": -90.0,
+        "scale": 1.1
+      },
+      {
+        "location": [
+          2400.0,
+          720.0,
+          0.0
+        ],
+        "yaw": 0.0,
+        "scale": 1.1
+      }
+    ]
+  },
+  "collision_boxes": []
+}

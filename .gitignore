@@ -1,0 +1,11 @@
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+Build/**/*.keystore
+*.keystore
+*.jks
+*.mobileprovision
+*.p12
+.vs/
+.DS_Store
