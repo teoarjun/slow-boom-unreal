@@ -9,3 +9,7 @@ Build/**/*.keystore
 *.p12
 .vs/
 .DS_Store
+Build/
+.idea/
+*.xcworkspace/
+*.xcodeproj/

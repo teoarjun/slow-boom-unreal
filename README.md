@@ -4,7 +4,7 @@ Everything needed to build **स्लो-बूम (Slow-Boom)**, the slow-moti
 
 ![Slow-Boom](docs/images/game_missile.jpg)
 
-**This repo is the plan and the parts. It does not contain a playable Unreal project yet.** The playable original is the Godot version, [`teoarjun/slow-boom`](https://github.com/teoarjun/slow-boom).
+**The `develop` branch has a playable grey-box Unreal 5.9 project**: all three missions and their rules, on simple shapes. It does not use the models, sounds, Hindi text or level files in this repo yet. The original is the Godot version, [`teoarjun/slow-boom`](https://github.com/teoarjun/slow-boom).
 
 | Start here | |
 |---|---|
@@ -12,6 +12,40 @@ Everything needed to build **स्लो-बूम (Slow-Boom)**, the slow-moti
 | [Asset catalogue](docs/ASSETS.md) | Every mesh, character and sound, with pictures |
 | `assets/` | 171 static meshes, 11 rigged characters, 9 sounds, textures, HUD icons, fonts |
 | `data/` | Levels, characters, mesh list, Hindi text |
+
+## Run the Unreal project
+
+```sh
+Scripts/build.sh     # compile the editor target
+Scripts/test.sh      # play the whole game headless and check the rules
+Scripts/shots.sh     # same, with real rendering; screenshots go to Saved/Shots
+```
+
+Then open `SlowBoom.uproject` and press Play. The scripts expect the engine in `~/Games/UE_5.9`; set `UE_ROOT` if it is elsewhere.
+
+| Key | Action |
+|---|---|
+| WASD, Shift, Space | Move, boost, jump |
+| Mouse | Aim; steer the missile in flight |
+| Left click / F | Fire; press again to detonate early |
+| V | Look at the hero |
+| R / Esc / Enter | Restart / menu / continue |
+
+Gamepad works for play: sticks, right trigger to fire, left shoulder to boost, A to jump.
+
+## Code
+
+| File (`Source/SlowBoom`) | Job |
+|---|---|
+| `SBMission` | Rules: timer, missiles, chains, stars, win and lose |
+| `SBLevels` | Layout and lighting of the three missions |
+| `SBDestruction` | Buildings, vehicles, debris, gate, bomb, explosions |
+| `SBPeople` | Hero, goons, hostages |
+| `SBMissile` | Missile steering, goon shots |
+| `SBCamera` | Hero, missile and explosion cameras |
+| `SBWorld` | Slow motion (the only place time scale changes), coloured shape kit |
+| `SBGame` | Input, screen flow, save file, HUD |
+| `SBAutoTest` | Automated playthrough |
 
 ## Get the files
 
