@@ -1,9 +1,9 @@
 {
   "name": "L3",
   "units": "cm, Unreal axes (X forward, Y right, Z up), yaw in degrees",
-  "title": "इंद्रप्रस्थ इंटरनेशनल",
-  "hint": "बंधक नीले घेरे में हैं। उनके और बम के पास धमाका मत करना!",
-  "place": "टर्मिनल 1, रनवे",
+  "title": "Indraprastha Airport",
+  "hint": "Hostages are in blue rings. No blasts near them or the bomb!",
+  "place": "Terminal 1, runway",
   "time_seconds": 240.0,
   "missiles": 10,
   "goon_quota": 0.8,
@@ -357,7 +357,7 @@
       "wall": "fff3dc",
       "trim": "ff8a3d",
       "awning": "983129",
-      "sign": "इंद्रप्रस्थ इंटरनेशनल",
+      "sign": "Indraprastha Terminal",
       "glass": true,
       "tiled_roof": false,
       "cells": [

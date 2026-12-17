@@ -1,8 +1,8 @@
-# Slow-Boom (स्लो-बूम) in Unreal Engine 5: full requirements and build document
+# Slow-Boom in Unreal Engine 5: full requirements and build document
 
 This document has everything needed to build the same game in Unreal Engine 5: what to install, what the game must do, every gameplay number, how to structure the Unreal project, and which file in this repo supplies each asset.
 
-The source of truth is the finished Godot 4.8 prototype, [`teoarjun/slow-boom`](https://github.com/teoarjun/slow-boom), version 0.1.0, commit `54a5323`. All numbers here were read from its code and converted to Unreal units.
+The source of truth is the finished Godot 4.8 prototype, [`teoarjun/slow-boom`](https://github.com/teoarjun/slow-boom), version 0.1.0, commit `9dc8fe1`. All numbers here were read from its code and converted to Unreal units.
 
 | Menu | Aiming |
 |---|---|
@@ -43,7 +43,7 @@ A third-person action game set in bright, cartoon Pune streets. The hero carries
 | **Genre** | Single-player third-person action |
 | **Main platform** | Phones in landscape (Android, then iPhone). Also plays on PC with mouse, keyboard or gamepad |
 | **Length** | Three missions of 150, 180 and 240 seconds |
-| **Language** | Hindi, all text |
+| **Language** | English, all text |
 | **Violence** | No blood. A beaten goon flies off and dissolves into sparks |
 | **Story** | Criminals have taken the airport. Fight through two streets, then defuse the bomb without hurting the hostages |
 
@@ -100,7 +100,6 @@ Unreal's **Turnkey** (Platforms menu) can install the Android tools.
 - Blueprints and UMG for screens
 - Materials, including a Custom HLSL node
 - Niagara, at a basic level
-- One Hindi reader to check text on screen
 
 One person with all of these can build it. No modelling, animation or sound work is needed.
 
@@ -172,7 +171,7 @@ One person with all of these can build it. No modelling, animation or sound work
 |---|---|---|
 | Q-01 | 60 fps on a mid-range phone at Medium, also during a full chain; never below 30 fps. Agree the exact test phone before starting | Must |
 | Q-02 | Landscape only. Layout works from 16:9 to 20:9 and keeps clear of notches | Must |
-| Q-03 | All Hindi text joins correctly, with no boxes or broken conjuncts: check क्ष, त्र, ऊँ, र्ट | Must |
+| Q-03 | All text fits its card or button on 16:9 and 20:9 screens, with no overlaps or missing letters | Must |
 | Q-04 | The same shot in both versions gives a similar result: goons beaten within one, same win or loss | Must |
 | Q-05 | Screens match the original images in `docs/images` in colour and layout | Must |
 | Q-06 | Plays fully offline, with no account and no data collection | Must |
@@ -194,7 +193,7 @@ One person with all of these can build it. No modelling, animation or sound work
 | `assets/textures`, `assets/ui`, `assets/fonts` | Noise, soft dot, ground shade, HUD icons, Baloo 2 |
 | `data/levels` | Every object of each mission and the menu, in Unreal centimetres |
 | `data/characters.json` | Names, scale, weapon attachment |
-| `data/strings_hi.csv` | All 78 Hindi interface texts with English meanings, ready for a String Table |
+| `data/strings_en.csv` | All 78 interface texts, ready for a String Table |
 | `data/mesh_catalog.json` | Size, triangles and tint slots of each mesh |
 
 [ASSETS.md](ASSETS.md) lists every file, with pictures.
@@ -242,7 +241,7 @@ If the colour check is **too bright**, Unreal kept the colours sRGB-encoded: app
 | Textures | `T_Grain` and `T_SunShade_*`: sRGB off. UI textures: UI group, no mipmaps |
 | Sounds | `S_Whoosh`: looping on |
 | Fonts | One composite Font asset with the three TTF files as typefaces SemiBold, Bold and ExtraBold |
-| Text | Create a String Table `ST_Game`, then import `data/strings_hi.csv` |
+| Text | Create a String Table `ST_Game`, then import `data/strings_en.csv` |
 
 **Extra data in the meshes.** Vertex alpha is the finish: 1 = matte, 0.5 = glossy, 0 = self-lit. UV0.x is the tint slot (10.3). UV1 is a smoothed normal for the outline (10.5).
 
@@ -280,8 +279,7 @@ Source/SlowBoom/
 | Orientation | Sensor Landscape | Q-02 |
 | Default touch interface | None | The game draws its own |
 | Aspect ratio axis constraint | **Maintain Y-Axis FOV** | Wide phones then see more at the sides, not less height |
-| Text shaping | Full Shaping (HarfBuzz) | Hindi (Q-03) |
-| Default culture | `hi` | |
+| Default culture | `en` | |
 | Physics substepping | On | Steady debris |
 | Fixed frame rate | Off; phone limit 60 | |
 
@@ -586,7 +584,7 @@ Stick dead zone: 0.2. Dragging on the fire button also aims. Remember a fire pre
 
 `AMissionBuilder` reads a data asset made from `data/levels/L1.json`, `L2.json`, `L3.json` or `Menu.json`. Convert the JSON to data assets in the editor, so that the game does not read loose files on a phone. One `Mission` map serves all three.
 
-| | 1: चौक वाली गली | 2: मोड़ वाली पेठ | 3: इंद्रप्रस्थ इंटरनेशनल |
+| | 1: Market Street | 2: The Bend | 3: Indraprastha Airport |
 |---|---|---|---|
 | Idea | Straight street: learn chains | L-shaped street: goons hide round the corner | Open airfield: precision |
 | Time | 150 s | 180 s | 240 s |
@@ -617,7 +615,7 @@ Stick dead zone: 0.2. Dragging on the fire button also aims. Remember a fire pre
 | `collision_boxes` | Fixed boxes. `invisible_boundary` marks the walls around the level: leave these out of the sun shade (10.6) |
 | `sun_shade_area`, `look` | For 10.6 and 10.1 |
 
-**Shop signs.** `SM_SignBoard_W2` or `_W3` by building width, at building-local X = -(cells_deep × 150 + 10), Z = 282. The shop name goes 10 cm in front of it as a 3D text or a small text texture, colour `#ffdfb1`, hidden beyond 6000. Check that the text method you choose joins Hindi letters; if not, render each of the 12 names to a texture. The terminal's sign stands above its roof, colour `#cefaff`, always visible.
+**Shop signs.** `SM_SignBoard_W2` or `_W3` by building width, at building-local X = -(cells_deep × 150 + 10), Z = 282. The shop name goes 10 cm in front of it as a 3D text or a small text texture, colour `#ffdfb1`, hidden beyond 6000. The terminal's sign stands above its roof, colour `#cefaff`, always visible.
 
 ---
 
@@ -629,16 +627,16 @@ Stick dead zone: 0.2. Dragging on the fire button also aims. Remember a fire pre
 
 | Type | File | Name | Component scale |
 |---|---|---|---|
-| Hero | `SK_Meera` | मीरा, field agent | 1 |
-| Hero | `SK_Veer` | वीर, explosives expert | 1 |
-| Hero | `SK_Tara` | तारा, drone pilot | 1 |
-| Hero | `SK_Golu` | गोलू, old hand in the field | 1.18, 1.18, 1 |
-| Hero | `SK_Robo` | रोबो-7, prototype | 1 |
-| Goon | `SK_GoonA` | गुंडा | 1 |
-| Goon | `SK_GoonB` | पहलवान | 1.22, 1.22, 1 |
-| Goon | `SK_GoonC` | चश्मा | 1 |
-| Hostage | `SK_GuestA`, `B` | यात्री, पायलट | 1 |
-| Hostage | `SK_GuestC` | चाचा | 1.1, 1.1, 1 |
+| Hero | `SK_Meera` | Meera, field agent | 1 |
+| Hero | `SK_Veer` | Veer, explosives expert | 1 |
+| Hero | `SK_Tara` | Tara, drone pilot | 1 |
+| Hero | `SK_Golu` | Golu, old hand in the field | 1.18, 1.18, 1 |
+| Hero | `SK_Robo` | Robo-7, prototype | 1 |
+| Goon | `SK_GoonA` | Goon | 1 |
+| Goon | `SK_GoonB` | Bruiser | 1.22, 1.22, 1 |
+| Goon | `SK_GoonC` | Visor | 1 |
+| Hostage | `SK_GuestA`, `B` | Passenger, Pilot | 1 |
+| Hostage | `SK_GuestC` | Uncle | 1.1, 1.1, 1 |
 
 Goons always wear red and purple, so they stand out from the street. Colours are in the mesh; every character uses the one material `M_ToonCharacter`.
 
@@ -881,7 +879,7 @@ A dark shade from the left over the frozen scene: mission number and name, a lar
 
 Save in one `USaveGame`: hero number, best stars per mission, graphics level, and whether the player chose that level. Save after a win, a hero change and a graphics change. If the file is missing or damaged, start with Meera, no stars and High.
 
-| | Low (कम) | Medium (मध्यम) | High (ऊँची) |
+| | Low | Medium | High |
 |---|---|---|---|
 | 3D resolution | 75% | 100% | 100% |
 | MSAA | 2x | 4x | 4x |
@@ -938,7 +936,7 @@ The original has an automated test that plays the real game. Build the same chec
 **By hand, before each release**
 
 - Every row of 3.1 on a real Android phone and a real iPhone
-- Every Hindi text, on screen, by a Hindi reader
+- Every text, on screen, for overlaps and spelling
 - A 20:9 phone with a notch, and a 16:9 screen
 - A phone call or app switch during flight: the game pauses and continues at the right speed
 - Screenshots beside those in `docs/images`
@@ -955,7 +953,7 @@ The original has an automated test that plays the real game. Build the same chec
 
 `com.example.slowboom` in the original is a placeholder. Choose a real app name before the first store upload, because it cannot be changed later.
 
-**Store material still to make:** 1024 × 1024 icon from `icon.svg`, splash screen, phone screenshots, Hindi and English descriptions, age-rating answers, privacy policy page.
+**Store material still to make:** 1024 × 1024 icon from `icon.svg`, splash screen, phone screenshots, store description, age-rating answers, privacy policy page.
 
 **Git:** use Git LFS for `.uasset`, `.umap`, `.glb`, `.png`, `.wav` and `.ttf`. Ignore `Binaries/`, `Intermediate/`, `Saved/` and `DerivedDataCache/`.
 
@@ -986,7 +984,6 @@ Stage 2 decides whether the game is fun, and stage 3 whether phones can run it. 
 |---|---|
 | Unreal imports vertex colours or data UVs differently | Test 4.3 comes first; fallbacks are given there and in 10.5 |
 | Debris physics is too slow on phones | Lower the limit of 110, then give falling cells simple scripted motion instead of physics |
-| Hindi text breaks in 3D signs | Use textures for the 12 shop names |
 | Slow motion makes physics jitter | Substepping; check at 0.14 |
 | Android size is too large | Disable unused plugins; check an empty build in stage 1 |
 | Results differ from the original, because the physics engines differ | Q-04 allows a small difference; adjust only `DA_Tuning` |
@@ -995,7 +992,7 @@ Stage 2 decides whether the game is fun, and stage 3 whether phones can run it. 
 
 1. Which phones are the official test devices?
 2. The final app name, package name and store accounts.
-3. English as a second language? The string table already has the meanings.
+3. More languages? All text is already in one string table.
 4. Should phones get a pause button? The original has none, and we recommend adding one.
 5. Multiplayer later? Slowing the whole world works only for one player, so that would need a new design.
 

@@ -72,7 +72,7 @@
       "wall": "ffb84a",
       "trim": "ffe6b5",
       "awning": "9b4dca",
-      "sign": "अमृत चहा",
+      "sign": "Chai Hut",
       "glass": false,
       "tiled_roof": false,
       "cells": [
@@ -176,7 +176,7 @@
       "wall": "ffd96a",
       "trim": "ffe6b5",
       "awning": "f0433f",
-      "sign": "मिठाई घर",
+      "sign": "Sweetbox",
       "glass": false,
       "tiled_roof": false,
       "cells": [
@@ -364,7 +364,7 @@
       "wall": "74b3f2",
       "trim": "fff4dc",
       "awning": "9b4dca",
-      "sign": "लस्सी वाला",
+      "sign": "Lassi Wala",
       "glass": false,
       "tiled_roof": false,
       "cells": [
@@ -496,7 +496,7 @@
       "wall": "ff8f6b",
       "trim": "fff4dc",
       "awning": "f0433f",
-      "sign": "साडी सेंटर",
+      "sign": "Saree Shop",
       "glass": false,
       "tiled_roof": false,
       "cells": [
@@ -600,7 +600,7 @@
       "wall": "8bd47a",
       "trim": "fff4dc",
       "awning": "3b78e0",
-      "sign": "उसाचा रस",
+      "sign": "Juice Co",
       "glass": false,
       "tiled_roof": true,
       "cells": [
@@ -676,7 +676,7 @@
       "wall": "ffb84a",
       "trim": "f3f0ff",
       "awning": "3b78e0",
-      "sign": "वडापाव",
+      "sign": "Snacks",
       "glass": false,
       "tiled_roof": true,
       "cells": [
@@ -864,7 +864,7 @@
       "wall": "58cdc4",
       "trim": "ffffff",
       "awning": "17a398",
-      "sign": "सायकल मार्ट",
+      "sign": "Cycle World",
       "glass": false,
       "tiled_roof": true,
       "cells": [
@@ -996,7 +996,7 @@
       "wall": "58cdc4",
       "trim": "fff4dc",
       "awning": "9b4dca",
-      "sign": "सायकल मार्ट",
+      "sign": "Cycle World",
       "glass": false,
       "tiled_roof": true,
       "cells": [
@@ -1128,7 +1128,7 @@
       "wall": "ff9ebb",
       "trim": "ffe6b5",
       "awning": "17a398",
-      "sign": "चप्पल सेंटर",
+      "sign": "Chappal Hut",
       "glass": false,
       "tiled_roof": true,
       "cells": [
@@ -1274,7 +1274,7 @@
       "wall": "ff8f6b",
       "trim": "fff4dc",
       "awning": "3b78e0",
-      "sign": "पुस्तकालय",
+      "sign": "Book Shop",
       "glass": false,
       "tiled_roof": true,
       "cells": [
@@ -1350,7 +1350,7 @@
       "wall": "8bd47a",
       "trim": "ffffff",
       "awning": "f0433f",
-      "sign": "किराणा",
+      "sign": "Kirana",
       "glass": false,
       "tiled_roof": false,
       "cells": [
@@ -1538,7 +1538,7 @@
       "wall": "74b3f2",
       "trim": "fff4dc",
       "awning": "3b78e0",
-      "sign": "मिसळ हाऊस",
+      "sign": "Misal Hut",
       "glass": false,
       "tiled_roof": true,
       "cells": [
@@ -1642,7 +1642,7 @@
       "wall": "58cdc4",
       "trim": "ffffff",
       "awning": "9b4dca",
-      "sign": "फूल भंडार",
+      "sign": "Rose Shop",
       "glass": false,
       "tiled_roof": true,
       "cells": [
@@ -1830,7 +1830,7 @@
       "wall": "ff9ebb",
       "trim": "f3f0ff",
       "awning": "9b4dca",
-      "sign": "अमृत चहा",
+      "sign": "Chai Hut",
       "glass": false,
       "tiled_roof": true,
       "cells": [

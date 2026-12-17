@@ -3,8 +3,8 @@
     "id": "meera",
     "file": "assets/characters/SK_Meera.glb",
     "type": "hero",
-    "name": "मीरा",
-    "role": "फ़ील्ड एजेंट",
+    "name": "Meera",
+    "role": "Field agent",
     "component_scale": [
       1.0,
       1.0,
@@ -47,8 +47,8 @@
     "id": "veer",
     "file": "assets/characters/SK_Veer.glb",
     "type": "hero",
-    "name": "वीर",
-    "role": "विस्फोटक विशेषज्ञ",
+    "name": "Veer",
+    "role": "Explosives expert",
     "component_scale": [
       1.0,
       1.0,
@@ -91,8 +91,8 @@
     "id": "tara",
     "file": "assets/characters/SK_Tara.glb",
     "type": "hero",
-    "name": "तारा",
-    "role": "ड्रोन पायलट",
+    "name": "Tara",
+    "role": "Drone pilot",
     "component_scale": [
       1.0,
       1.0,
@@ -135,8 +135,8 @@
     "id": "golu",
     "file": "assets/characters/SK_Golu.glb",
     "type": "hero",
-    "name": "गोलू",
-    "role": "मैदान का पुराना खिलाड़ी",
+    "name": "Golu",
+    "role": "Old hand",
     "component_scale": [
       1.18,
       1.18,
@@ -179,8 +179,8 @@
     "id": "robo",
     "file": "assets/characters/SK_Robo.glb",
     "type": "hero",
-    "name": "रोबो-7",
-    "role": "प्रोटोटाइप",
+    "name": "Robo-7",
+    "role": "Prototype",
     "component_scale": [
       1.0,
       1.0,
@@ -223,7 +223,7 @@
     "id": "goon_a",
     "file": "assets/characters/SK_GoonA.glb",
     "type": "goon",
-    "name": "गुंडा",
+    "name": "Goon",
     "role": "",
     "component_scale": [
       1.0,
@@ -267,7 +267,7 @@
     "id": "goon_b",
     "file": "assets/characters/SK_GoonB.glb",
     "type": "goon",
-    "name": "पहलवान",
+    "name": "Bruiser",
     "role": "",
     "component_scale": [
       1.22,
@@ -311,7 +311,7 @@
     "id": "goon_c",
     "file": "assets/characters/SK_GoonC.glb",
     "type": "goon",
-    "name": "चश्मा",
+    "name": "Visor",
     "role": "",
     "component_scale": [
       1.0,
@@ -355,7 +355,7 @@
     "id": "guest_a",
     "file": "assets/characters/SK_GuestA.glb",
     "type": "hostage",
-    "name": "यात्री",
+    "name": "Passenger",
     "role": "",
     "component_scale": [
       1.0,
@@ -369,7 +369,7 @@
     "id": "guest_b",
     "file": "assets/characters/SK_GuestB.glb",
     "type": "hostage",
-    "name": "पायलट",
+    "name": "Pilot",
     "role": "",
     "component_scale": [
       1.0,
@@ -383,7 +383,7 @@
     "id": "guest_c",
     "file": "assets/characters/SK_GuestC.glb",
     "type": "hostage",
-    "name": "चाचा",
+    "name": "Uncle",
     "role": "",
     "component_scale": [
       1.1,
