@@ -5,7 +5,6 @@
 #include "SlowBoom.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/ExponentialHeightFogComponent.h"
-#include "Components/PostProcessComponent.h"
 #include "Components/SkyAtmosphereComponent.h"
 #include "Components/SkyLightComponent.h"
 
@@ -172,19 +171,6 @@ namespace
 		Sky->bRealTimeCapture = true;
 		Sky->SetIntensity(2.6f);  // open shade should stay readable
 		Sky->RegisterComponent();
-		UPostProcessComponent* Post = Part<UPostProcessComponent>(M);
-		Post->bUnbound = true;
-		FPostProcessSettings& P = Post->Settings;
-		P.bOverride_AutoExposureMinBrightness = P.bOverride_AutoExposureMaxBrightness = true;
-		P.AutoExposureMinBrightness = 1.6f;  // near-fixed, so a mission never opens dark
-		P.AutoExposureMaxBrightness = 2.2f;
-		P.bOverride_AutoExposureBias = true;
-		P.AutoExposureBias = 1.3f;
-		P.bOverride_MotionBlurAmount = true;
-		P.MotionBlurAmount = 0.25f;
-		P.bOverride_BloomIntensity = true;
-		P.BloomIntensity = 0.5f;
-		Post->RegisterComponent();
 	}
 
 	void StreetOne(FBuilder& B)

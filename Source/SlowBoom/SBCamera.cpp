@@ -12,7 +12,20 @@ ASBCamera::ASBCamera()
 {
 	PrimaryActorTick.bCanEverTick = true;
 	PrimaryActorTick.TickGroup = TG_PostUpdateWork;  // after everything it follows has moved
-	GetCameraComponent()->bConstrainAspectRatio = false;
+	UCameraComponent* C = GetCameraComponent();
+	C->bConstrainAspectRatio = false;
+	C->PostProcessBlendWeight = 1.0f;
+	FPostProcessSettings& P = C->PostProcessSettings;
+	P.bOverride_AutoExposureMethod = true;
+	P.AutoExposureMethod = AEM_Manual;  // fixed, so a mission never opens dark and blasts do not dim the street
+	P.bOverride_AutoExposureApplyPhysicalCameraExposure = true;
+	P.AutoExposureApplyPhysicalCameraExposure = false;
+	P.bOverride_AutoExposureBias = true;
+	P.AutoExposureBias = 0.6f;
+	P.bOverride_MotionBlurAmount = true;
+	P.MotionBlurAmount = 0.25f;
+	P.bOverride_BloomIntensity = true;
+	P.BloomIntensity = 0.5f;
 }
 
 void ASBCamera::SetMode(ESBCameraMode InMode, bool bBlend)
