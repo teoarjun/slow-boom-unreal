@@ -21,9 +21,13 @@ ASBCamera::ASBCamera()
 	P.bOverride_AutoExposureApplyPhysicalCameraExposure = true;
 	P.AutoExposureApplyPhysicalCameraExposure = false;
 	P.bOverride_AutoExposureBias = true;
-	P.AutoExposureBias = 0.6f;
+	P.AutoExposureBias = 0.75f;
+	P.bOverride_ColorSaturation = true;
+	P.ColorSaturation = FVector4(1.12, 1.12, 1.12, 1.0);
+	P.bOverride_ColorContrast = true;
+	P.ColorContrast = FVector4(1.05, 1.05, 1.05, 1.0);
 	P.bOverride_MotionBlurAmount = true;
-	P.MotionBlurAmount = 0.25f;
+	P.MotionBlurAmount = 0.1f;
 	P.bOverride_BloomIntensity = true;
 	P.BloomIntensity = 0.5f;
 }

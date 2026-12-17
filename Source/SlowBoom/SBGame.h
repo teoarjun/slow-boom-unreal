@@ -76,7 +76,7 @@ private:
 	void Begin(int32 Level);
 };
 
-/** Canvas HUD for the grey-box stage. Will become UMG with the art pass. */
+/** Canvas HUD. All text is Hindi, from data/strings_hi.csv. */
 UCLASS()
 class ASBHud : public AHUD
 {
@@ -85,9 +85,13 @@ public:
 	virtual void DrawHUD() override;
 private:
 	double S = 1.0;  ///< scale from 1080p
-	void Text(const FString& T, double X, double Y, double Size, const FLinearColor& C, double Align = 0.0);
+	double Text(const FText& T, double X, double Y, double Size, const FLinearColor& C, double Align = 0.0);  ///< returns the width
+	void Card(double X, double Y, double W, double H, double Radius, const FLinearColor& C);
 	void Bar(double X, double Y, double W, double H, double Fill, const FLinearColor& C);
+	void Icon(const TCHAR* Name, double X, double Y, double Size, const FLinearColor& C = FLinearColor::White);
+	void Stars(double X, double Y, double Size, int32 Count);
 	void DrawPlay(const ASBMission& M);
+	void DrawGoal(const ASBMission& M);
 	void DrawMenu(const ASBGameMode& G);
 	void DrawResult(const FSBResult& R);
 };

@@ -1,9 +1,14 @@
 #include "SBWorld.h"
+#include "SBArt.h"
 #include "SlowBoom.h"
+#include "EngineFontServices.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Engine/Canvas.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/TextureRenderTarget2D.h"
 #include "Engine/World.h"
 #include "Kismet/GameplayStatics.h"
+#include "Kismet/KismetRenderingLibrary.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Misc/App.h"
 
@@ -36,6 +41,7 @@ void USBWorld::Apply(double Scale)
 {
 	Current = Scale;
 	UGameplayStatics::SetGlobalTimeDilation(this, Scale);
+	UGameplayStatics::SetGlobalPitchModulation(this, FMath::Lerp(0.45, 1.0, Scale), 0.0f);
 }
 
 void USBWorld::Tick(float DeltaTime)
@@ -65,6 +71,46 @@ UMaterialInstanceDynamic* USBWorld::Paint(const FLinearColor& Colour)
 	UMaterialInstanceDynamic* M = UMaterialInstanceDynamic::Create(Base, this);
 	M->SetVectorParameterValue(TEXT("Color"), Colour);
 	Paints.Add(Key, M);
+	return M;
+}
+
+UMaterialInstanceDynamic* USBWorld::Toon(const FSBTint& T)
+{
+	TObjectPtr<UMaterialInstanceDynamic>& M = Toons.FindOrAdd(FCrc::MemCrc32(&T, sizeof(T)));
+	if (!M)
+	{
+		M = UMaterialInstanceDynamic::Create(SBArt::Material(TEXT("M_SBToon")), this);
+		const TPair<const TCHAR*, FLinearColor> Colours[] = { { TEXT("Wall"), T.Wall }, { TEXT("Ground"), T.Ground }, { TEXT("Trim"), T.Trim }, { TEXT("Awning"), T.Awning }, { TEXT("Paint"), T.Paint }, { TEXT("SignLight"), T.SignLight } };
+		for (const auto& C : Colours) { M->SetVectorParameterValue(C.Key, C.Value); }
+		const TPair<const TCHAR*, float> Numbers[] = { { TEXT("Grain"), T.Grain }, { TEXT("Dirt"), T.Dirt }, { TEXT("Windows"), T.Windows }, { TEXT("Rim"), T.Rim }, { TEXT("Matte"), T.Matte } };
+		for (const auto& N : Numbers) { M->SetScalarParameterValue(N.Key, N.Value); }
+	}
+	return M;
+}
+
+UMaterialInstanceDynamic* USBWorld::Sign(const FString& Text, const FLinearColor& Back, const FLinearColor& Ink, const FIntPoint& Pixels)
+{
+	TObjectPtr<UMaterialInstanceDynamic>& M = Signs.FindOrAdd(Text + Back.ToString() + Pixels.ToString());
+	if (!M)
+	{
+		UTextureRenderTarget2D* Board = UKismetRenderingLibrary::CreateRenderTarget2D(this, Pixels.X, Pixels.Y, RTF_RGBA8_SRGB, Back, false);  // no mips: they would stay blank
+		UKismetRenderingLibrary::ClearRenderTarget2D(this, Board, Back);
+		UCanvas* Canvas = nullptr;
+		FVector2D Size;
+		FDrawToRenderTargetContext Context;
+		UKismetRenderingLibrary::BeginDrawCanvasToRenderTarget(this, Board, Canvas, Size, Context);
+		if (Canvas)
+		{
+			const double Points = Size.Y * 0.62;
+			const FVector2D Full = SBArt::Measure(Text, Points);
+			const double K = FMath::Min(Size.X * 0.92 / FMath::Max(Full.X, 1.0), 1.0);
+			SBArt::Write(*Canvas, Text, (Size - Full * K) * 0.5, Points * K, Ink);
+			FEngineFontServices::Get().UpdateCache();  // new glyphs must reach the GPU before this draw does
+		}
+		UKismetRenderingLibrary::EndDrawCanvasToRenderTarget(this, Context);
+		M = UMaterialInstanceDynamic::Create(SBArt::Material(TEXT("M_SBSign")), this);
+		M->SetTextureParameterValue(TEXT("Picture"), Board);
+	}
 	return M;
 }
 

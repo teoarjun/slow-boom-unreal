@@ -1,4 +1,7 @@
 #include "SBPeople.h"
+#include "SBAnim.h"
+#include "SBArt.h"
+#include "SBEffects.h"
 #include "SBGame.h"
 #include "SBMission.h"
 #include "SBMissile.h"
@@ -6,6 +9,8 @@
 #include "SlowBoom.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
@@ -13,36 +18,6 @@
 namespace
 {
 	constexpr double HalfHeight = 88.0;
-	const FLinearColor Skin = SB::Hex(TEXT("c98250"));
-	const FLinearColor Dark = SB::Hex(TEXT("2b2d4a"));
-}
-
-void SBFigure::Build(AActor* Owner, USceneComponent* Parent, const FLinearColor& Top, const FLinearColor& Legs, bool bHandsUp, bool bLauncher)
-{
-	FSBKit K;
-	for (double s : { -1.0, 1.0 })
-	{
-		K.Cyl(FVector(0, 11 * s, 44), 9, 78, Legs).Box(FVector(6, 11 * s, 5), FVector(30, 13, 10), Dark);
-		if (bHandsUp)
-		{
-			K.Cyl(FVector(0, 30 * s, 165), 6, 62, Top, FRotator(0, 0, 14 * s)).Ball(FVector(0, 38 * s, 199), FVector(15), Skin);
-		}
-		else
-		{
-			K.Cyl(FVector(18, 25 * s, 118), 6, 55, Top, FRotator(-55, 0, 0)).Ball(FVector(42, 24 * s, 103), FVector(14), Skin);
-		}
-	}
-	K.Cyl(FVector(0, 0, 112), 21, 58, Top).Ball(FVector(0, 0, 140), FVector(42, 50, 24), Top);
-	K.Ball(FVector(0, 0, 163), FVector(30, 27, 34), Skin).Ball(FVector(-3, 0, 170), FVector(32, 30, 28), Dark);
-	if (bLauncher)
-	{
-		K.Cyl(FVector(5, 31, 150), 8, 108, Dark, FRotator(90, 0, 0)).Cyl(FVector(58, 31, 150), 10, 10, SB::Hex(TEXT("ffa64d")), FRotator(90, 0, 0));
-	}
-	else if (!bHandsUp)
-	{
-		K.Box(FVector(45, 10, 112), FVector(70, 6, 10), Dark);
-	}
-	K.Build(Owner, Parent);
 }
 
 // --- Hero --------------------------------------------------------------------
@@ -70,7 +45,7 @@ ASBHero::ASBHero()
 void ASBHero::BeginPlay()
 {
 	Super::BeginPlay();
-	SBFigure::Build(this, Figure, SB::Hex(TEXT("f6e7c8")), SB::Hex(TEXT("34406e")), false, true);
+	Person = SBArt::Person(this, Figure, TEXT("meera"));
 }
 
 FVector ASBHero::Feet() const { return GetActorLocation() - FVector(0, 0, HalfHeight); }
@@ -90,6 +65,8 @@ void ASBHero::Hurt(double Amount)
 	{
 		Health = FMath::Max(Health - Amount, 0.0);
 		SinceHurt = 0.0;
+		SBArt::Play(this, TEXT("S_Hurt"));
+		if (USBAnim* A = USBAnim::Of(Person)) { A->Flinch(); }
 	}
 }
 
@@ -122,6 +99,7 @@ void ASBHero::Tick(float DeltaTime)
 			Cooldown = 0.5;
 			AimHold = 0.8;
 			Face = AimYaw;
+			if (USBAnim* A = USBAnim::Of(Person)) { A->Kick(); }
 			Mission->Fire(Feet() + FRotator(0, AimYaw, 0).RotateVector(FVector(50, 28, 150)));
 		}
 	}
@@ -136,8 +114,11 @@ void ASBHero::Tick(float DeltaTime)
 	}
 	const FQuat Want = FRotator(0, Face, 0).Quaternion();
 	Figure->SetWorldRotation(FQuat::Slerp(Figure->GetComponentQuat(), Want, 1.0 - FMath::Exp(-14.0 * DeltaTime)));
-	Stride += Flat.Size() * DeltaTime * 0.02;  // a light bob until real animation is in
-	Figure->SetRelativeLocation(FVector(0, 0, -HalfHeight + FMath::Abs(FMath::Sin(Stride)) * FMath::Min(Flat.Size() * 0.01, 7.0)));
+	if (USBAnim* A = USBAnim::Of(Person))
+	{
+		A->Walk(Flat.Size(), 700.0, GetCharacterMovement()->IsFalling() && GetVelocity().Z > 200.0);
+		A->HoldArms(TEXT("A_Launcher"));
+	}
 }
 
 // --- Goon --------------------------------------------------------------------
@@ -152,16 +133,9 @@ ASBGoon::ASBGoon()
 	Capsule->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 	Capsule->SetCollisionResponseToAllChannels(ECR_Ignore);
 	Capsule->SetCollisionResponseToChannel(ECC_WorldStatic, ECR_Block);
-	Calm = CreateDefaultSubobject<USceneComponent>(TEXT("Calm"));
-	Panic = CreateDefaultSubobject<USceneComponent>(TEXT("Panic"));
-	for (USceneComponent* C : { Calm.Get(), Panic.Get() })
-	{
-		C->SetupAttachment(RootComponent);
-		C->SetRelativeLocation(FVector(0, 0, -HalfHeight));
-	}
 }
 
-void ASBGoon::Setup(ASBMission* InMission, double InPatrol)
+void ASBGoon::Setup(ASBMission* InMission, double InPatrol, const FString& Character)
 {
 	Mission = InMission;
 	Patrol = InPatrol;
@@ -169,11 +143,9 @@ void ASBGoon::Setup(ASBMission* InMission, double InPatrol)
 	Home = Goal = GetActorLocation();
 	Shoot = FMath::FRandRange(1.0, 2.6);
 	Think = FMath::FRand() * 0.3;
-	const TCHAR* Tops[] = { TEXT("8a2be2"), TEXT("d62f4b"), TEXT("7a35c9") };
-	const FLinearColor Top = SB::Hex(Tops[FMath::RandHelper(3)]);
-	SBFigure::Build(this, Calm, Top, SB::Hex(TEXT("3a2a66")), false, false);
-	SBFigure::Build(this, Panic, Top, SB::Hex(TEXT("3a2a66")), true, false);
-	Panic->SetVisibility(false, true);
+	Person = SBArt::Person(this, RootComponent, Character);
+	Person->SetRelativeLocation(FVector(0, 0, -HalfHeight));
+	if (USBAnim* A = USBAnim::Of(Person)) { A->HoldArms(TEXT("A_Gun")); }
 }
 
 FVector ASBGoon::Feet() const { return GetActorLocation() - FVector(0, 0, HalfHeight); }
@@ -204,14 +176,12 @@ void ASBGoon::Tick(float DeltaTime)
 		return;
 	}
 	const bool bScared = Mission->Missile != nullptr;
-	if (Panic->IsVisible() != bScared)
-	{
-		Panic->SetVisibility(bScared, true);
-		Calm->SetVisibility(!bScared, true);
-	}
+	double Speed = 0.0;
 	if (const APlayerCameraManager* Cam = UGameplayStatics::GetPlayerCameraManager(this, 0))
 	{
-		if (FVector::DistSquared(Cam->GetCameraLocation(), GetActorLocation()) > FMath::Square(6000.0))
+		const double Away = FVector::Dist(Cam->GetCameraLocation(), GetActorLocation());
+		Person->SetVisibility(Away > 190.0, true);  // never fill the screen
+		if (Away > 6000.0)
 		{
 			return;  // far away: stand still and cost nothing
 		}
@@ -247,12 +217,18 @@ void ASBGoon::Tick(float DeltaTime)
 			AddActorWorldOffset(To.GetSafeNormal() * 180.0 * DeltaTime, true, &Hit);
 			TurnTo(Goal, DeltaTime);
 			bStuck = Hit.bBlockingHit;
+			Speed = 180.0;
 		}
 		if (bStuck && Wait <= 0.0)
 		{
 			Wait = FMath::FRandRange(0.8, 2.5);
 			Goal = Home + FVector(FMath::FRandRange(-Patrol, Patrol), FMath::FRandRange(-Patrol, Patrol), 0);
 		}
+	}
+	if (USBAnim* A = USBAnim::Of(Person))
+	{
+		A->Walk(Speed, 300.0);
+		A->HoldArms(bScared ? TEXT("A_HandsUp") : Speed > 0.0 ? nullptr : TEXT("A_Gun"));
 	}
 }
 
@@ -275,8 +251,7 @@ void ASBGoon::Die(const FVector& Push)
 	Capsule->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Velocity = Push;
 	Spin = FMath::VRand() * 500.0;
-	Panic->SetVisibility(true, true);
-	Calm->SetVisibility(false, true);
+	if (USBAnim* A = USBAnim::Of(Person)) { A->HoldArms(TEXT("A_HandsUp")); }
 	Mission->OnGoonDown(this);
 }
 
@@ -288,7 +263,10 @@ void ASBGoon::Tumble(double DeltaTime)
 	AddActorLocalRotation(FRotator(Spin.X, Spin.Y, Spin.Z) * DeltaTime);
 	if (DeadTime > 0.9 || (Feet().Z < 10.0 && DeadTime > 0.2))
 	{
-		Destroy();  // no blood: beaten goons simply vanish
+		// No blood: beaten goons dissolve into sparks.
+		Mission->Effects->Pop(GetActorLocation());
+		SBArt::Play(this, TEXT("S_Pop"), -10.0, 0.45, 0.6);
+		Destroy();
 	}
 }
 
@@ -306,11 +284,23 @@ ASBHostage::ASBHostage()
 	Capsule->SetCollisionResponseToAllChannels(ECR_Ignore);
 }
 
-void ASBHostage::Setup(ASBMission* InMission)
+void ASBHostage::Setup(ASBMission* InMission, const FString& Character)
 {
 	Mission = InMission;
-	SBFigure::Build(this, RootComponent, SB::Hex(TEXT("ff9f1c")), SB::Hex(TEXT("2f5fd0")), true, false);
-	FSBKit().Cyl(FVector(0, 0, 3), 70, 4, SB::Hex(TEXT("4fb8ff"))).Build(this, RootComponent);
+	Person = SBArt::Person(this, RootComponent, Character);
+	if (USBAnim* A = USBAnim::Of(Person))
+	{
+		A->Walk(0.0, 1.0);
+		A->HoldArms(TEXT("A_HandsUp"));
+	}
+	UStaticMeshComponent* Ring = SBArt::Add(this, RootComponent, TEXT("SM_Ring_Hostage"), FSBTint(), FTransform(FVector(0, 0, 6)));
+	Ring->SetMaterial(0, SBArt::Material(TEXT("M_SBGlow")));
+	Ring->SetCustomPrimitiveDataVector4(0, FVector4(0.3, 2.2, 5.0, 0.9));
+}
+
+void ASBHostage::Cheer()
+{
+	if (USBAnim* A = USBAnim::Of(Person)) { A->HoldArms(TEXT("A_Wave")); }
 }
 
 void ASBHostage::OnBlast(const FVector& At, double Radius)
@@ -326,6 +316,6 @@ void ASBHostage::Strike()
 	if (!bHurt)
 	{
 		bHurt = true;
-		Mission->Lose(NSLOCTEXT("SB", "LoseHostage", "A hostage was hurt. Steer carefully!"));
+		Mission->Lose(SBArt::Say(TEXT("Lose.Hostage")));
 	}
 }

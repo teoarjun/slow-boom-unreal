@@ -1,5 +1,7 @@
 #include "SBMission.h"
+#include "SBArt.h"
 #include "SBCamera.h"
+#include "SBEffects.h"
 #include "SBGame.h"
 #include "SBMissile.h"
 #include "SBPeople.h"
@@ -9,8 +11,6 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
 #include "Kismet/GameplayStatics.h"
-
-#define LOCTEXT_NAMESPACE "SB"
 
 namespace
 {
@@ -29,6 +29,7 @@ void ASBMission::Setup(int32 InLevel, ASBHero* InHero, ASBCamera* InCamera)
 	Hero = InHero;
 	Camera = InCamera;
 	USBWorld::Get(this).ResetTime();
+	Effects = Spawn<ASBEffects>(FTransform::Identity);
 	SBLevels::Build(*this);
 	GoonsTotal = Goons.Num();
 	Hero->Mission = this;
@@ -71,12 +72,17 @@ void ASBMission::Tick(float DeltaTime)
 	if (TimeLeft <= 0.0)
 	{
 		TimeLeft = 0.0;
-		Lose(LOCTEXT("LoseTime", "Out of time!"));
+		Lose(SBArt::Say(TEXT("Lose.Time")));
 		return;
+	}
+	if (TimeLeft < LastBeep)
+	{
+		--LastBeep;
+		SBArt::Play(this, TEXT("S_Beep"), -4.0);
 	}
 	if (Hero->Health <= 0.0)
 	{
-		Lose(LOCTEXT("LoseHealth", "The goons stopped you!"));
+		Lose(SBArt::Say(TEXT("Lose.Health")));
 		return;
 	}
 	USBWorld& World = USBWorld::Get(this);
@@ -100,7 +106,7 @@ void ASBMission::Tick(float DeltaTime)
 		Meter = FMath::Min(Meter + DeltaTime / 12.0, 1.0);
 		if (Missiles <= 0 && !bReadyToExit)
 		{
-			Lose(LOCTEXT("LoseMissiles", "Out of missiles! Take out more goons with each one."));
+			Lose(SBArt::Say(TEXT("Lose.Missiles")));
 		}
 	}
 }
@@ -113,7 +119,7 @@ void ASBMission::Fire(const FVector& From)
 	}
 	if (Missiles <= 0)
 	{
-		Notify(LOCTEXT("Empty", "No missiles left!"));
+		Notify(SBArt::Say(TEXT("Notice.NoMissiles")));
 		return;
 	}
 	--Missiles;
@@ -146,7 +152,8 @@ void ASBMission::OnMissileExploded(const FVector& At)
 void ASBMission::Blast(const FVector& At, double Radius)
 {
 	Quiet = 0.0;
-	Spawn<ASBExplosion>(FTransform(At))->Setup(Radius);
+	Effects->Explosion(At, Radius);
+	SBArt::Play(this, TEXT("S_Boom"), 2.0, 0.85, 1.15);
 	Camera->Shake = FMath::Min(Camera->Shake + Radius * 0.0013, 1.2);
 	Camera->NudgeFocus(At);
 	// Copies: a blast can remove things from these lists.
@@ -202,12 +209,12 @@ void ASBMission::OnGoonDown(ASBGoon* Goon)
 		if (Gate)
 		{
 			Gate->Open();
-			Notify(LOCTEXT("GateOpen", "The gate is open! Run for it!"));
+			Notify(SBArt::Say(TEXT("Notice.GateOpen")));
 		}
 		if (Bomb)
 		{
 			Bomb->bArmed = true;
-			Notify(LOCTEXT("BombReady", "Now stand in the bomb's ring to defuse it!"));
+			Notify(SBArt::Say(TEXT("Notice.BombReady")));
 		}
 	}
 }
@@ -242,7 +249,7 @@ int32 ASBMission::LevelStars() const
 
 void ASBMission::Win()
 {
-	Finish(true, bFinale ? LOCTEXT("WinBomb", "Bomb defused! Every hostage is safe!") : LOCTEXT("WinStreet", "The way is clear!"));
+	Finish(true, bFinale ? SBArt::Say(TEXT("Win.Finale")) : SBArt::Say(TEXT("Win.Street")));
 }
 
 void ASBMission::Lose(const FText& Why) { Finish(false, Why); }
@@ -261,6 +268,11 @@ void ASBMission::Finish(bool bWon, const FText& Why)
 		Missile = nullptr;
 	}
 	USBWorld::Get(this).SlowTo(bWon ? 1.0 : 0.35, 4.0);
+	if (bWon)
+	{
+		SBArt::Play(this, TEXT("S_Win"));
+		for (ASBHostage* H : Hostages) { H->Cheer(); }
+	}
 	BestShot = FMath::Max(BestShot, ShotKills);
 	Result.bWon = bWon;
 	Result.Level = Level;
@@ -279,32 +291,23 @@ void ASBMission::Finish(bool bWon, const FText& Why)
 
 // --- Building blocks ---------------------------------------------------------
 
-void ASBMission::AddSolid(const FVector& At, const FVector& Size, const FLinearColor* Colour)
+void ASBMission::AddSolid(const FVector& At, const FVector& Size, double Yaw)
 {
 	UBoxComponent* B = NewObject<UBoxComponent>(this);
 	B->SetBoxExtent(Size * 0.5);
-	B->SetRelativeLocation(At);
+	B->SetRelativeLocationAndRotation(At, FRotator(0, Yaw, 0));
 	B->SetCollisionObjectType(ECC_WorldStatic);
 	B->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 	B->SetCollisionResponseToAllChannels(ECR_Block);
 	B->SetupAttachment(RootComponent);
 	B->RegisterComponent();
-	if (Colour)
-	{
-		FSBKit().Box(At, Size, *Colour).Build(this, RootComponent);
-	}
 }
 
-void ASBMission::AddGoons(const FVector& Centre, int32 Count, double Spread)
+void ASBMission::AddGoon(const FVector& At, double Patrol, const FString& Character)
 {
-	for (int32 i = 0; i < Count; ++i)
-	{
-		const double A = UE_TWO_PI * i / Count;
-		const FVector Off = FVector(FMath::Cos(A), FMath::Sin(A), 0) * Spread * (i % 2 ? 0.6 : 1.0);
-		ASBGoon* G = Spawn<ASBGoon>(FTransform(FRotator(0, 180, 0), Centre + Off));
-		G->Setup(this, Spread * 0.6);
-		Goons.Add(G);
-	}
+	ASBGoon* G = Spawn<ASBGoon>(FTransform(FRotator(0, 180, 0), At));
+	G->Setup(this, Patrol, Character);
+	Goons.Add(G);
 }
 
 ASBVehicle* ASBMission::AddVehicle(ESBVehicle Kind, const FVector& At, double Yaw, const FLinearColor& Paint)
@@ -315,24 +318,24 @@ ASBVehicle* ASBMission::AddVehicle(ESBVehicle Kind, const FVector& At, double Ya
 	return V;
 }
 
-ASBBuilding* ASBMission::AddBuilding(const FVector& At, double Yaw, const FIntVector& Cells, const FSBBuildingStyle& Style)
+ASBBuilding* ASBMission::AddBuilding(const FVector& At, double Yaw, const FSBBuildingPlan& Plan)
 {
 	ASBBuilding* B = Spawn<ASBBuilding>(FTransform(FRotator(0, Yaw, 0), At));
-	B->Setup(this, Cells, Style);
+	B->Setup(this, Plan);
 	Buildings.Add(B);
 	return B;
 }
 
-void ASBMission::AddHostage(const FVector& At)
+void ASBMission::AddHostage(const FVector& At, double Yaw, const FString& Character)
 {
-	ASBHostage* H = Spawn<ASBHostage>(FTransform(FRotator(0, 180, 0), At));
-	H->Setup(this);
+	ASBHostage* H = Spawn<ASBHostage>(FTransform(FRotator(0, Yaw, 0), At));
+	H->Setup(this, Character);
 	Hostages.Add(H);
 }
 
-void ASBMission::AddBomb(const FVector& At)
+void ASBMission::AddBomb(const FVector& At, double Yaw)
 {
-	Bomb = Spawn<ASBBomb>(FTransform(At));
+	Bomb = Spawn<ASBBomb>(FTransform(FRotator(0, Yaw, 0), At));
 	Bomb->Setup(this);
 }
 
@@ -342,7 +345,7 @@ void ASBMission::AddGate(const FVector& At, double Yaw)
 	Gate->Setup(this);
 }
 
-void ASBMission::SpawnDebris(const FVector& Size, const FLinearColor& Colour, const FTransform& Xf, const FVector& Velocity, bool bLethal)
+void ASBMission::SpawnDebris(const FString& Mesh, const FSBTint& Tint, const FVector& Size, const FVector& MeshScale, const FTransform& Xf, const FVector& Velocity, bool bLethal)
 {
 	while (Debris.Num() >= DebrisCap)
 	{
@@ -353,8 +356,6 @@ void ASBMission::SpawnDebris(const FVector& Size, const FLinearColor& Colour, co
 		Debris.RemoveAt(0);
 	}
 	ASBDebris* D = Spawn<ASBDebris>(Xf);
-	D->Setup(Size, Colour, Velocity, bLethal);
+	D->Setup(Mesh, Tint, Size, MeshScale, Velocity, bLethal);
 	Debris.Add(D);
 }
-
-#undef LOCTEXT_NAMESPACE

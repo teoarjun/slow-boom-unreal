@@ -1,9 +1,12 @@
 #include "SBMissile.h"
+#include "SBArt.h"
+#include "SBEffects.h"
 #include "SBGame.h"
 #include "SBMission.h"
 #include "SBPeople.h"
 #include "SBWorld.h"
 #include "SlowBoom.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
 #include "Kismet/GameplayStatics.h"
 
@@ -21,17 +24,10 @@ void ASBMissile::Setup(ASBMission* InMission, const FRotator& Heading)
 	Yaw = Heading.Yaw;
 	Pitch = FRotator::NormalizeAxis(Heading.Pitch);
 	SetActorRotation(Heading);
-	const FLinearColor Red = SB::Hex(TEXT("f0333a")), White = FLinearColor::White;
-	FSBKit K;
-	K.Cyl(FVector(-5, 0, 0), 20, 70, White, FRotator(90, 0, 0)).Ball(FVector(32, 0, 0), FVector(60, 39, 39), Red);
-	K.Cyl(FVector(20, 0, 0), 21, 8, SB::Hex(TEXT("ffe03a")), FRotator(90, 0, 0)).Cyl(FVector(-48, 0, 0), 15, 20, SB::Hex(TEXT("3a3d5c")), FRotator(90, 0, 0));
-	K.Ball(FVector(-72, 0, 0), FVector(60, 22, 22), SB::Hex(TEXT("ffa33a")));
-	for (int32 i = 0; i < 4; ++i)
-	{
-		const FQuat Q = FRotator(0, 0, 45 + i * 90.0).Quaternion();
-		K.Box(Q.RotateVector(FVector(-30, 29, 0)), FVector(30, 24, 4.5), Red, Q.Rotator());
-	}
-	K.Build(this, Body);
+	SBArt::Add(this, Body, TEXT("SM_Missile"), FSBTint::Prop());
+	Flame = SBArt::Add(this, Body, TEXT("SM_MissileFlame"), FSBTint::Prop(), FTransform(FVector(-75, 0, 0)));
+	SBArt::Play(this, TEXT("S_Launch"), 2.0);
+	SBArt::Loop(this, TEXT("S_Whoosh"), -4.0);
 }
 
 void ASBMissile::Tick(float DeltaTime)
@@ -91,6 +87,11 @@ void ASBMissile::Tick(float DeltaTime)
 	else
 	{
 		SetActorLocation(From + Step);
+		Flame->SetRelativeScale3D(FVector(Gain * FMath::FRandRange(0.85, 1.25), 1, 1));
+		for (TrailDebt += DeltaTime; TrailDebt > 0.0; TrailDebt -= 0.022)
+		{
+			Mission->Effects->Trail(From - GetActorForwardVector() * 110.0 + Step * (1.0 - TrailDebt / FMath::Max(double(DeltaTime), 0.001)), -GetActorForwardVector());
+		}
 	}
 }
 
@@ -110,7 +111,11 @@ void ASBBullet::Setup(ASBMission* InMission, const FVector& InVelocity)
 {
 	Mission = InMission;
 	Velocity = InVelocity;
-	FSBKit().Ball(FVector::ZeroVector, FVector(20), SB::Hex(TEXT("ff7a4a"))).Build(this, RootComponent);
+	UStaticMeshComponent* B = SBArt::Add(this, RootComponent, TEXT("SM_Bullet"), FSBTint());
+	B->SetMaterial(0, SBArt::Material(TEXT("M_SBGlow")));
+	B->SetCastShadow(false);
+	B->SetCustomPrimitiveDataVector4(0, FVector4(12.0, 3.0, 1.0, 1.0));
+	SBArt::Play(this, TEXT("S_Shot"), -10.0, 0.9, 1.2);
 }
 
 void ASBBullet::Tick(float DeltaTime)

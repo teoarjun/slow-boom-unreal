@@ -7,6 +7,7 @@
 
 class ASBBullet;
 class ASBCamera;
+class ASBEffects;
 class ASBGoon;
 class ASBHero;
 class ASBHostage;
@@ -45,14 +46,14 @@ public:
 	void Notify(const FText& Text, double Seconds = 4.0) { Notice = Text; NoticeLeft = Seconds; }
 
 	// Building blocks for layouts. Positions are Unreal centimetres.
-	void AddSolid(const FVector& At, const FVector& Size, const FLinearColor* Colour = nullptr);
-	void AddGoons(const FVector& Centre, int32 Count, double Spread);
+	void AddSolid(const FVector& At, const FVector& Size, double Yaw = 0.0);
+	void AddGoon(const FVector& At, double Patrol, const FString& Character);
 	ASBVehicle* AddVehicle(ESBVehicle Kind, const FVector& At, double Yaw, const FLinearColor& Paint = FLinearColor::Red);
-	ASBBuilding* AddBuilding(const FVector& At, double Yaw, const FIntVector& Cells, const FSBBuildingStyle& Style);
-	void AddHostage(const FVector& At);
-	void AddBomb(const FVector& At);
+	ASBBuilding* AddBuilding(const FVector& At, double Yaw, const FSBBuildingPlan& Plan);
+	void AddHostage(const FVector& At, double Yaw, const FString& Character);
+	void AddBomb(const FVector& At, double Yaw);
 	void AddGate(const FVector& At, double Yaw);
-	void SpawnDebris(const FVector& Size, const FLinearColor& Colour, const FTransform& Xf, const FVector& Velocity, bool bLethal);
+	void SpawnDebris(const FString& Mesh, const FSBTint& Tint, const FVector& Size, const FVector& MeshScale, const FTransform& Xf, const FVector& Velocity, bool bLethal);
 
 	template <typename T> T* Spawn(const FTransform& Xf)
 	{
@@ -75,6 +76,7 @@ public:
 	UPROPERTY() TObjectPtr<ASBHero> Hero;
 	UPROPERTY() TObjectPtr<ASBCamera> Camera;
 	UPROPERTY() TObjectPtr<ASBMissile> Missile;
+	UPROPERTY() TObjectPtr<ASBEffects> Effects;
 	UPROPERTY() TObjectPtr<ASBGate> Gate;
 	UPROPERTY() TObjectPtr<ASBBomb> Bomb;
 	UPROPERTY() TArray<TObjectPtr<ASBGoon>> Goons;
@@ -87,6 +89,7 @@ private:
 	UPROPERTY() TArray<TObjectPtr<AActor>> Owned;
 	TArray<TWeakObjectPtr<ASBDebris>> Debris;
 	double ImpactTime = 0.0, Quiet = 0.0;
+	int32 LastBeep = 10;
 	void DebrisHits();
 	void EndImpact();
 	void Finish(bool bWon, const FText& Why);
@@ -96,6 +99,7 @@ namespace SBLevels
 {
 	constexpr int32 Count = 3;
 	FText Name(int32 Level);
+	FText Place(int32 Level);
 	FText Hint(int32 Level);
 	void Build(ASBMission& M);
 }

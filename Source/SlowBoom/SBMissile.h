@@ -5,6 +5,7 @@
 #include "SBMissile.generated.h"
 
 class ASBMission;
+class UStaticMeshComponent;
 
 /** Player-steered rocket. Steering runs in real time while the world runs slow. */
 UCLASS()
@@ -23,7 +24,8 @@ public:
 private:
 	UPROPERTY() TObjectPtr<ASBMission> Mission;
 	UPROPERTY() TObjectPtr<USceneComponent> Body;
-	double Roll = 0.0;
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Flame;
+	double Roll = 0.0, TrailDebt = 0.0;
 	void Boom(const FVector& At);
 };
 

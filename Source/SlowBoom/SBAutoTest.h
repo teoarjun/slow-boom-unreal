@@ -48,4 +48,6 @@ private:
 	void Launch(const FVector& From, const TArray<FVector>& Route);
 	void MopUp(int32 Tries);
 	void Script();
+	double LastFrame = 0.0;
+	TArray<double> Frames;  ///< real milliseconds per frame
 };

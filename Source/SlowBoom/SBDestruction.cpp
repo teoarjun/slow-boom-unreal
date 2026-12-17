@@ -4,7 +4,6 @@
 #include "SlowBoom.h"
 #include "Components/BoxComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
-#include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
 
@@ -12,8 +11,6 @@ namespace
 {
 	constexpr double Cell = 300.0;
 	const FLinearColor Ink = SB::Hex(TEXT("2b2d4a"));
-	const FLinearColor Timber = SB::Hex(TEXT("8c5431"));
-	const FLinearColor Pane = SB::Hex(TEXT("5fa9cf"));
 
 	struct FVehicleSpec { FVector Size; double Radius; };  // Size: length, width, height
 	const FVehicleSpec& Spec(ESBVehicle K)
@@ -38,88 +35,30 @@ namespace
 	}
 }
 
-// --- Explosion ---------------------------------------------------------------
-
-ASBExplosion::ASBExplosion()
-{
-	PrimaryActorTick.bCanEverTick = true;
-	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
-	Flash = CreateDefaultSubobject<UPointLightComponent>(TEXT("Flash"));
-	Flash->SetupAttachment(RootComponent);
-	Flash->SetLightColor(FLinearColor(1.0f, 0.55f, 0.2f));
-	Flash->SetCastShadows(false);
-}
-
-void ASBExplosion::Setup(double InRadius)
-{
-	Radius = InRadius;
-	Flash->SetAttenuationRadius(Radius * 4.0);
-	const TCHAR* Colours[] = { TEXT("fff0b0"), TEXT("ffb02e"), TEXT("ff6a1f"), TEXT("5a4a55") };
-	for (int32 i = 0; i < 16; ++i)
-	{
-		UStaticMeshComponent* M = NewObject<UStaticMeshComponent>(this);
-		M->SetStaticMesh(FSBKit::Mesh(FSBKit::EShape::Sphere));
-		M->SetMaterial(0, USBWorld::Get(this).Paint(SB::Hex(Colours[i % 4])));
-		M->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-		M->SetCastShadow(false);
-		M->SetupAttachment(RootComponent);
-		M->SetRelativeScale3D(FVector(0.01));
-		M->RegisterComponent();
-		FVector Dir = FMath::VRand();
-		Dir.Z = FMath::Abs(Dir.Z);
-		Puffs.Add({ M, Dir, Radius * FMath::FRandRange(0.35, 0.7) });
-	}
-}
-
-void ASBExplosion::Tick(float DeltaTime)
-{
-	Super::Tick(DeltaTime);
-	Age += DeltaTime;
-	const double T = Age / 0.9;
-	if (T >= 1.0)
-	{
-		Destroy();
-		return;
-	}
-	const double Grow = 1.0 - FMath::Pow(1.0 - T, 4.0);
-	const double Shrink = 1.0 - FMath::SmoothStep(0.45, 1.0, T);
-	Flash->SetIntensity(400000.0 * FMath::Square(1.0 - T));
-	for (const FPuff& P : Puffs)
-	{
-		if (UStaticMeshComponent* M = P.Mesh.Get())
-		{
-			M->SetRelativeLocation(P.Dir * Radius * 0.65 * Grow);
-			M->SetRelativeScale3D(FVector(FMath::Max(P.Size * Grow * Shrink / 100.0, 0.01)));
-		}
-	}
-}
-
 // --- Debris ------------------------------------------------------------------
 
 ASBDebris::ASBDebris()
 {
 	PrimaryActorTick.bCanEverTick = true;
-	Mesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Mesh"));
-	RootComponent = Mesh;
-	Mesh->SetCollisionObjectType(ECC_PhysicsBody);
-	Mesh->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
-	Mesh->SetCollisionResponseToAllChannels(ECR_Ignore);
-	Mesh->SetCollisionResponseToChannel(ECC_WorldStatic, ECR_Block);
-	Mesh->SetCollisionResponseToChannel(ECC_PhysicsBody, ECR_Block);
+	Box = CreateDefaultSubobject<UBoxComponent>(TEXT("Box"));
+	RootComponent = Box;
+	Box->SetCollisionObjectType(ECC_PhysicsBody);
+	Box->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+	Box->SetCollisionResponseToAllChannels(ECR_Ignore);
+	Box->SetCollisionResponseToChannel(ECC_WorldStatic, ECR_Block);
+	Box->SetCollisionResponseToChannel(ECC_PhysicsBody, ECR_Block);
 }
 
-void ASBDebris::Setup(const FVector& Size, const FLinearColor& Colour, const FVector& Velocity, bool bInLethal)
+void ASBDebris::Setup(const FString& MeshName, const FSBTint& Tint, const FVector& Size, const FVector& MeshScale, const FVector& Velocity, bool bInLethal)
 {
 	bLethal = bInLethal;
 	Reach = Size.Size() * 0.4;
 	Life = FMath::FRandRange(5.0, 8.0);
-	FullScale = Size / 100.0;
-	Mesh->SetStaticMesh(FSBKit::Mesh(FSBKit::EShape::Box));
-	Mesh->SetMaterial(0, USBWorld::Get(this).Paint(Colour));
-	SetActorScale3D(FullScale);
-	Mesh->SetSimulatePhysics(true);
-	Mesh->SetPhysicsLinearVelocity(Velocity);
-	Mesh->SetPhysicsAngularVelocityInDegrees(FMath::VRand() * 250.0 * FMath::Clamp(150.0 / Size.Size(), 0.2, 1.4));
+	Box->SetBoxExtent(Size * 0.46);
+	SBArt::Add(this, Box, MeshName, Tint, FTransform(FQuat::Identity, FVector::ZeroVector, MeshScale));
+	Box->SetSimulatePhysics(true);
+	Box->SetPhysicsLinearVelocity(Velocity);
+	Box->SetPhysicsAngularVelocityInDegrees(FMath::VRand() * 250.0 * FMath::Clamp(150.0 / Size.Size(), 0.2, 1.4));
 }
 
 void ASBDebris::OnBlast(const FVector& At, double Radius)
@@ -127,7 +66,7 @@ void ASBDebris::OnBlast(const FVector& At, double Radius)
 	const FVector D = GetActorLocation() - At;
 	if (D.Size() < Radius)
 	{
-		Mesh->AddImpulse((D.GetSafeNormal() + FVector::UpVector * 0.6) * 600.0, NAME_None, true);
+		Box->AddImpulse((D.GetSafeNormal() + FVector::UpVector * 0.6) * 600.0, NAME_None, true);
 	}
 }
 
@@ -141,8 +80,8 @@ void ASBDebris::Tick(float DeltaTime)
 	}
 	else if (Life < 0.5)
 	{
-		Mesh->SetSimulatePhysics(false);
-		SetActorScale3D(FullScale * FMath::Max(Life * 2.0, 0.01));
+		Box->SetSimulatePhysics(false);
+		SetActorScale3D(FVector(FMath::Max(Life * 2.0, 0.01)));
 	}
 }
 
@@ -163,52 +102,8 @@ void ASBVehicle::Setup(ASBMission* InMission, ESBVehicle InKind, const FLinearCo
 	const FVector S = Spec(Kind).Size;
 	Body = SolidBox(this, RootComponent, FVector(0, 0, S.Z * 0.5), S);
 
-	FSBKit K;
-	const FLinearColor Yellow = SB::Hex(TEXT("dfa728")), Steel = SB::Hex(TEXT("878e9c"));
-	auto Wheels = [&K](double X, double Y, double R)
-	{
-		for (double Sx : { -1.0, 1.0 })
-		{
-			for (double Sy : { -1.0, 1.0 })
-			{
-				K.Cyl(FVector(X * Sx, Y * Sy, R), R, 22, Ink, FRotator(0, 0, 90));
-			}
-		}
-	};
-	switch (Kind)
-	{
-	case ESBVehicle::Rickshaw:
-		K.Box(FVector(0, 0, 65), FVector(250, 136, 66), Ink).Box(FVector(-15, 0, 165), FVector(190, 140, 18), Yellow);
-		K.Box(FVector(-100, 0, 125), FVector(14, 136, 70), Yellow).Box(FVector(70, 0, 130), FVector(6, 120, 60), Pane, FRotator(-15, 0, 0));
-		Wheels(80, 58, 27);
-		break;
-	case ESBVehicle::Car:
-		K.Box(FVector(0, 0, 62), FVector(410, 184, 52), Paint).Box(FVector(-20, 0, 106), FVector(220, 156, 44), Ink).Box(FVector(-25, 0, 130), FVector(170, 140, 8), Paint);
-		Wheels(130, 84, 35);
-		break;
-	case ESBVehicle::Tempo:
-		K.Box(FVector(165, 0, 125), FVector(140, 200, 160), Paint).Box(FVector(236, 0, 155), FVector(6, 170, 70), Pane);
-		K.Box(FVector(-75, 0, 85), FVector(320, 205, 20), Ink).Box(FVector(-75, 0, 165), FVector(310, 200, 140), SB::Hex(TEXT("d8b98a")));
-		Wheels(150, 85, 38);
-		break;
-	case ESBVehicle::Gas:
-		for (const FVector& P : { FVector(25, -30, 0), FVector(20, 32, 0), FVector(-33, 0, 0) })
-		{
-			K.Cyl(P + FVector(0, 0, 45), 25, 80, SB::Hex(TEXT("d63127"))).Cyl(P + FVector(0, 0, 92), 9, 14, Steel);
-		}
-		break;
-	case ESBVehicle::Tanker:
-		K.Box(FVector(270, 0, 135), FVector(150, 220, 170), Paint).Box(FVector(346, 0, 170), FVector(6, 190, 70), Pane);
-		K.Cyl(FVector(-85, 0, 175), 100, 500, SB::Hex(TEXT("e6e8ee")), FRotator(90, 0, 0)).Box(FVector(0, 0, 65), FVector(660, 200, 24), Ink);
-		Wheels(250, 100, 42);
-		break;
-	case ESBVehicle::Cart:
-		K.Box(FVector(0, 0, 45), FVector(220, 140, 12), Steel).Box(FVector(45, -25, 78), FVector(80, 62, 52), SB::Hex(TEXT("3b78e0")));
-		K.Box(FVector(30, 32, 72), FVector(95, 44, 42), SB::Hex(TEXT("6b4a33"))).Box(FVector(-50, -10, 76), FVector(60, 90, 48), SB::Hex(TEXT("f0433f")));
-		Wheels(80, 55, 22);
-		break;
-	}
-	K.Build(this, RootComponent);
+	static const TCHAR* Meshes[] = { TEXT("SM_Rickshaw"), TEXT("SM_Car"), TEXT("SM_Tempo"), TEXT("SM_Gas"), TEXT("SM_Tanker"), TEXT("SM_Cart") };
+	SBArt::Add(this, RootComponent, Meshes[static_cast<uint8>(Kind)], FSBTint::Painted(Paint));
 }
 
 void ASBVehicle::OnBlast(const FVector& At, double Radius)
@@ -251,8 +146,17 @@ void ASBVehicle::Explode()
 	{
 		const FVector Piece(FMath::FRandRange(0.2, 0.35) * S.X, FMath::FRandRange(0.3, 0.6) * S.Y, FMath::FRandRange(12.0, 50.0));
 		const FVector Off = GetActorQuat().RotateVector(FVector(FMath::FRandRange(-0.5, 0.5) * S.X, FMath::FRandRange(-0.5, 0.5) * S.Y, FMath::FRandRange(-20.0, 50.0)));
-		const FVector Vel = Push * 400.0 + FVector(FMath::FRandRange(-500.0, 500.0), FMath::FRandRange(-500.0, 500.0), FMath::FRandRange(600.0, 1300.0));
-		Mission->SpawnDebris(Piece, Colours[i % 4], FTransform(FRotator(FMath::FRandRange(0.0, 60.0), FMath::FRandRange(0.0, 360.0), 0), C + Off), Vel, false);
+		const FTransform Xf(FRotator(FMath::FRandRange(0.0, 60.0), FMath::FRandRange(0.0, 360.0), 0), C + Off);
+		if (i < 9)
+		{
+			const FVector Vel = Push * 400.0 + FVector(FMath::FRandRange(-500.0, 500.0), FMath::FRandRange(-500.0, 500.0), FMath::FRandRange(600.0, 1300.0));
+			Mission->SpawnDebris(TEXT("SM_DebrisPanel"), FSBTint::Painted(Colours[i % 4]), Piece, Piece / 100.0, Xf, Vel, false);
+		}
+		else if (Kind != ESBVehicle::Gas)
+		{
+			const FVector Vel(FMath::FRandRange(-700.0, 700.0), FMath::FRandRange(-700.0, 700.0), FMath::FRandRange(500.0, 1100.0));
+			Mission->SpawnDebris(TEXT("SM_Wheel"), FSBTint::Prop(), FVector(66, 24, 68), FVector::OneVector, Xf, Vel, false);
+		}
 	}
 	Mission->Vehicles.Remove(this);
 	Mission->Blast(C, Spec(Kind).Radius);
@@ -266,86 +170,56 @@ ASBBuilding::ASBBuilding()
 	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 }
 
-void ASBBuilding::Setup(ASBMission* InMission, const FIntVector& InCells, const FSBBuildingStyle& InStyle)
+void ASBBuilding::Setup(ASBMission* InMission, const FSBBuildingPlan& InPlan)
 {
 	Mission = InMission;
-	Cells = InCells;
-	Style = InStyle;
-	for (int32 X = 0; X < Cells.X; ++X)
-	{
-		for (int32 Y = 0; Y < Cells.Y; ++Y)
-		{
-			for (int32 Z = 0; Z < Cells.Z; ++Z)
-			{
-				Alive.Add(FIntVector(X, Y, Z));
-			}
-		}
-	}
+	Plan = InPlan;
+	Cells = Plan.Size;
+	Plan.Cells.GetKeys(Alive);
 	Redraw();
+	AddSign();
 }
 
 FVector ASBBuilding::Centre(const FIntVector& C) const
 {
-	return SB::Pos((C.X + 0.5 - Cells.X * 0.5) * 3.0, (C.Y + 0.5) * 3.0, (C.Z + 0.5 - Cells.Z * 0.5) * 3.0);
+	return FVector(-(C.Z + 0.5 - Cells.Z * 0.5), C.X + 0.5 - Cells.X * 0.5, C.Y + 0.5) * Cell;
 }
 
-void ASBBuilding::AddCell(FSBKit& K, const FIntVector& C) const
+void ASBBuilding::AddSign()
 {
-	const FVector O = Centre(C);
-	const bool bTop = C.Y == Cells.Y - 1;
-	if (C.Z == Cells.Z - 1)
+	if (Plan.Sign.IsEmpty())
 	{
-		const FVector F = O + FVector(-Cell * 0.5, 0, 0);  // street side
-		if (Style.bGlass)
-		{
-			K.Box(F, FVector(12, 280, 250), Pane);
-			for (int32 s = -1; s <= 1; ++s)
-			{
-				K.Box(F + FVector(-8, s * 90.0, 0), FVector(8, 6, 250), Ink);
-			}
-		}
-		else if (C.Y == 0)
-		{
-			const bool bOpenShop = (C.X * 7 + Cells.X * 5 + Cells.Y * 3) % 10 < 6;
-			K.Box(F + FVector(0, 0, -20), FVector(10, 256, 250), Ink);
-			K.Box(F + FVector(-5, 0, -30), FVector(8, 236, 220), bOpenShop ? SB::Hex(TEXT("ffe9b0")) : SB::Hex(TEXT("989ea4")));
-			K.Box(F + FVector(-60, 0, 105), FVector(130, 270, 8), Style.Awning, FRotator(18, 0, 0));
-		}
-		else
-		{
-			K.Box(F, FVector(14, 130, 190), Style.Trim).Box(F + FVector(-5, 0, 5), FVector(10, 104, 164), Pane);
-			K.Box(F + FVector(-9, 0, 5), FVector(8, 6, 164), Timber).Box(F + FVector(-9, 0, 40), FVector(8, 104, 6), Timber);
-			for (double s : { -1.0, 1.0 })
-			{
-				K.Box(F + FVector(-22, 78 * s, 5), FVector(50, 6, 168), Timber, FRotator(0, 25 * s, 0));
-			}
-			if ((C.X + C.Y) % 2 == 0)
-			{
-				K.Box(F + FVector(-45, 0, -105), FVector(90, 270, 12), Style.Trim).Box(F + FVector(-86, 0, -28), FVector(6, 270, 6), Timber);
-				for (int32 s = 0; s < 9; ++s)
-				{
-					K.Box(F + FVector(-86, -124 + s * 31.0, -64), FVector(5, 5, 72), Timber);
-				}
-			}
-		}
+		return;
 	}
-	// Floor band on the street side and a roof line
-	if (C.Z == Cells.Z - 1)
+	const double Front = -(Cells.Z * 150.0 + 10.0);
+	// Text faces the street: its right is local +Y, its normal local -X.
+	const FQuat Face = FMatrix(FVector(0, 1, 0), FVector(0, 0, -1), FVector(-1, 0, 0), FVector::ZeroVector).ToQuat();
+	FVector At(Front - 12, 0, 280);
+	FVector2D Size(Cells.X * 246.0 * 0.94, 54);
+	FLinearColor Back = Plan.Tint.Awning * 0.9f, Letters = SB::Hex(TEXT("fff1dc"));
+	if (Plan.bGlass)
 	{
-		K.Box(O + FVector(-Cell * 0.5 - 4, 0, 145), FVector(14, 300, 18), Style.Trim);
+		Size = FVector2D(Cells.X * 190.0, 170);
+		At = FVector(Front, 0, Cells.Y * Cell + 150);
+		Back = SB::Hex(TEXT("1d2a52"));
+		Letters = SB::Hex(TEXT("cefaff"));
 	}
-	if (bTop)
+	else
 	{
-		if (Style.bTiled && !Style.bGlass)
-		{
-			const bool bFront = C.Z >= Cells.Z / 2;
-			K.Box(O + FVector(bFront ? -15 : 15, 0, 190), FVector(345, 304, 16), SB::Hex(TEXT("b5502b")), FRotator(bFront ? 16 : -16, 0, 0));
-		}
-		else
-		{
-			K.Box(O + FVector(0, 0, 156), FVector(312, 304, 14), Style.Trim);
-		}
+		FSBTint T = Plan.Tint;
+		T.Awning = Back;
+		SignParts.Add(SBArt::Add(this, RootComponent, Cells.X >= 3 ? TEXT("SM_SignBoard_W3") : TEXT("SM_SignBoard_W2"), T, FTransform(FVector(Front, 0, 282))));
 	}
+	Back.A = 1.0f;
+	UStaticMeshComponent* P = NewObject<UStaticMeshComponent>(this);
+	P->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane.Plane")));
+	P->SetMaterial(0, USBWorld::Get(this).Sign(Plan.Sign, Back, Letters, FIntPoint(1024, FMath::RoundToInt(1024 * Size.Y / Size.X))));
+	P->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	P->SetCastShadow(Plan.bGlass);
+	P->SetupAttachment(RootComponent);
+	P->SetRelativeTransform(FTransform(Face, At, FVector(Size.X / 100.0, Size.Y / 100.0, 1)));
+	P->RegisterComponent();
+	SignParts.Add(P);
 }
 
 void ASBBuilding::Redraw()
@@ -359,14 +233,40 @@ void ASBBuilding::Redraw()
 	{
 		return;
 	}
-	FSBKit Walls, Detail;
+	FSBKit Walls;
+	TMap<FString, TArray<FTransform>> Looks;
+	TSet<FString> Details;
 	for (const FIntVector& C : Alive)
 	{
-		Walls.Box(Centre(C), FVector(Cell), C.Y == 0 && !Style.bGlass ? Style.Wall * 0.82f : Style.Wall);
-		AddCell(Detail, C);
+		Walls.Box(Centre(C), FVector(Cell), FLinearColor::White);
+		const FSBBuildingPlan::FCell& Look = Plan.Cells[C];
+		Looks.FindOrAdd(Look.Mesh).Add(FTransform(Centre(C)));
+		if (!Look.Detail.IsEmpty())
+		{
+			Looks.FindOrAdd(Look.Detail).Add(FTransform(Centre(C)));
+			Details.Add(Look.Detail);
+		}
 	}
-	View.Append(Walls.Build(this, RootComponent, true));
-	View.Append(Detail.Build(this, RootComponent));
+	for (UInstancedStaticMeshComponent* C : Walls.Build(this, RootComponent, true))
+	{
+		C->SetVisibility(false);  // collision only
+		View.Add(C);
+	}
+	for (const auto& L : Looks)
+	{
+		UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(this);
+		C->SetStaticMesh(SBArt::Mesh(L.Key));
+		C->SetMaterial(0, USBWorld::Get(this).Toon(Plan.Tint));
+		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		C->SetupAttachment(RootComponent);
+		if (Details.Contains(L.Key))
+		{
+			C->SetCullDistances(0, 7000);
+		}
+		C->RegisterComponent();
+		C->AddInstances(L.Value, false, false);
+		View.Add(C);
+	}
 }
 
 void ASBBuilding::OnBlast(const FVector& At, double Radius)
@@ -389,6 +289,11 @@ void ASBBuilding::OnBlast(const FVector& At, double Radius)
 		return;
 	}
 	bBroken = true;
+	for (UStaticMeshComponent* P : SignParts)
+	{
+		P->DestroyComponent();
+	}
+	SignParts.Reset();
 	for (const FIntVector& C : Smashed)
 	{
 		Alive.Remove(C);
@@ -424,19 +329,21 @@ void ASBBuilding::OnBlast(const FVector& At, double Radius)
 	for (const FIntVector& C : Falling)
 	{
 		const FVector Lean = -GetActorForwardVector() * FMath::FRandRange(120.0, 320.0) + GetActorRightVector() * FMath::FRandRange(-80.0, 80.0);
-		Mission->SpawnDebris(FVector(Cell * 0.94), Style.Wall, FTransform(GetActorQuat(), GetActorTransform().TransformPosition(Centre(C))), Lean, true);
+		Mission->SpawnDebris(Plan.Cells[C].Mesh, Plan.Tint, FVector(Cell * 0.96), FVector::OneVector, FTransform(GetActorQuat(), GetActorTransform().TransformPosition(Centre(C))), Lean, true);
 	}
 }
 
 void ASBBuilding::Shatter(const FIntVector& C, const FVector& At)
 {
-	const FLinearColor Colours[] = { Style.Wall, Style.Trim, Style.Wall * 0.8f, SB::Hex(TEXT("b15634")) };
+	const FLinearColor Colours[] = { Plan.Tint.Wall, Plan.Tint.Trim, Plan.Tint.Wall * 0.8f, SB::Hex(TEXT("e8835a")) };
 	for (int32 i = 0; i < 4; ++i)
 	{
 		const FVector Off(0, (i % 2 - 0.5) * Cell * 0.5, (i / 2 - 0.5) * Cell * 0.5);
 		const FVector P = GetActorTransform().TransformPosition(Centre(C) + Off);
 		const FVector Vel = (P - At).GetSafeNormal() * FMath::FRandRange(500.0, 1100.0) + FVector::UpVector * FMath::FRandRange(200.0, 600.0);
-		Mission->SpawnDebris(FVector(170, 138, 138), Colours[FMath::RandHelper(4)], FTransform(GetActorQuat(), P), Vel, true);
+		FSBTint T;
+		T.Wall = Colours[FMath::RandHelper(4)];
+		Mission->SpawnDebris(TEXT("SM_DebrisChunk"), T, FVector(180, 143, 143), FVector::OneVector, FTransform(GetActorQuat(), P), Vel, true);
 	}
 }
 
@@ -451,31 +358,28 @@ ASBGate::ASBGate()
 void ASBGate::Setup(ASBMission* InMission)
 {
 	Mission = InMission;
-	const FLinearColor Stone = SB::Hex(TEXT("a78b72")), Light = SB::Hex(TEXT("bd9c79"));
-	FSBKit K, D;
+	FSBTint Stone = FSBTint::Street();
+	Stone.Dirt = 0.6f;
 	for (double s : { -1.0, 1.0 })
 	{
 		SolidBox(this, RootComponent, FVector(0, 550 * s, 400), FVector(460, 460, 800));
 		SolidBox(this, RootComponent, FVector(0, 1050 * s, 300), FVector(140, 600, 600));
-		K.Cyl(FVector(0, 550 * s, 390), 250, 780, Stone).Cyl(FVector(0, 550 * s, 790), 270, 50, Light).Cyl(FVector(0, 550 * s, 360), 258, 16, Light);
-		for (int32 a = 0; a < 12; ++a)
-		{
-			const double T = a * UE_TWO_PI / 12;
-			K.Box(FVector(FMath::Cos(T) * 238, 550 * s + FMath::Sin(T) * 238, 855), FVector(30, 80, 85), Light, FRotator(0, FMath::RadiansToDegrees(T), 0));
-		}
-		K.Box(FVector(0, 1050 * s, 300), FVector(140, 600, 600), Stone);
-		D.Box(FVector(0, 160 * s, 0), FVector(40, 312, 540), SB::Hex(TEXT("894922")));
-		for (int32 y = 0; y < 3; ++y)
-		{
-			D.Box(FVector(-22, 160 * s, -180 + y * 180.0), FVector(8, 310, 20), Ink);
-		}
 	}
 	SolidBox(this, RootComponent, FVector(0, 0, 660), FVector(240, 700, 220));
-	K.Box(FVector(0, 0, 660), FVector(240, 700, 220), Stone).Box(FVector(0, 0, 785), FVector(340, 800, 22), Timber);
-	K.Box(FVector(0, 0, 880), FVector(260, 660, 150), SB::Hex(TEXT("ee842b"))).Box(FVector(0, 0, 1000), FVector(410, 880, 30), SB::Hex(TEXT("a63e1e")));
-	K.Build(this, RootComponent);
+	SBArt::Add(this, RootComponent, TEXT("SM_Gate_Stonework"), Stone);
 	Door = SolidBox(this, RootComponent, FVector(0, 0, 270), FVector(60, 640, 540));
-	D.Build(this, Door);
+	SBArt::Add(this, Door, TEXT("SM_Gate_Doors"), FSBTint::Prop(), FTransform(FVector(0, 0, -270)));
+	Veil = NewObject<UStaticMeshComponent>(this);
+	Veil->SetStaticMesh(FSBKit::Mesh(FSBKit::EShape::Box));
+	Veil->SetMaterial(0, SBArt::Material(TEXT("M_SBGlow")));
+	Veil->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Veil->SetCastShadow(false);
+	Veil->SetupAttachment(RootComponent);
+	Veil->SetRelativeTransform(FTransform(FQuat::Identity, FVector(0, 0, 270), FVector(0.4, 6.3, 5.4)));
+	Veil->SetVisibility(false);
+	Veil->RegisterComponent();
+	const FLinearColor C = SB::Hex(TEXT("40f2f5")) * 1.5f;
+	Veil->SetCustomPrimitiveDataVector4(0, FVector4(C.R, C.G, C.B, 0.16));
 }
 
 void ASBGate::Open()
@@ -484,6 +388,7 @@ void ASBGate::Open()
 	{
 		bOpen = true;
 		Door->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Veil->SetVisibility(true);
 	}
 }
 
@@ -521,18 +426,12 @@ void ASBBomb::Setup(ASBMission* InMission)
 {
 	Mission = InMission;
 	SolidBox(this, RootComponent, FVector(0, 0, 95), FVector(150, 180, 190));
-	FSBKit K;
-	K.Box(FVector(0, 0, 28), FVector(130, 180, 16), SB::Hex(TEXT("5f6e87"))).Box(FVector(0, 0, 95), FVector(70, 62, 110), Ink);
-	for (double s : { -1.0, 1.0 })
-	{
-		K.Cyl(FVector(0, 58 * s, 100), 26, 130, SB::Hex(TEXT("afb8c3"))).Cyl(FVector(0, 58 * s, 140), 27, 5, SB::Hex(TEXT("ff822e"))).Cyl(FVector(0, 58 * s, 60), 27, 5, SB::Hex(TEXT("ff822e")));
-	}
-	K.Box(FVector(-36, 0, 120), FVector(4, 46, 26), SB::Hex(TEXT("ff412e"))).Ball(FVector(0, 0, 205), FVector(18), SB::Hex(TEXT("ff412e")));
-	K.Build(this, RootComponent);
-	Disc->SetStaticMesh(FSBKit::Mesh(FSBKit::EShape::Cylinder));
-	Disc->SetRelativeScale3D(FVector(Ring / 50.0, Ring / 50.0, 0.04));
-	Disc->SetRelativeLocation(FVector(0, 0, 5));
-	Disc->SetMaterial(0, USBWorld::Get(this).Paint(SB::Hex(TEXT("ff412e"))));
+	SBArt::Add(this, RootComponent, TEXT("SM_Bomb"), FSBTint::Prop());
+	Disc->SetStaticMesh(SBArt::Mesh(TEXT("SM_Ring_Bomb")));
+	Disc->SetRelativeScale3D(FVector(1, 1, 3));
+	Disc->SetRelativeLocation(FVector(0, 0, 8));
+	Disc->SetMaterial(0, SBArt::Material(TEXT("M_SBGlow")));
+	Disc->SetCustomPrimitiveDataVector4(0, FVector4(5.0, 0.35, 0.2, 0.9));
 }
 
 void ASBBomb::OnBlast(const FVector& At, double Radius)
@@ -540,7 +439,7 @@ void ASBBomb::OnBlast(const FVector& At, double Radius)
 	if (!bDone && FVector::Dist(GetActorLocation() + FVector(0, 0, 100), At) < Radius)
 	{
 		bDone = true;
-		Mission->Lose(NSLOCTEXT("SB", "LoseBomb", "Your missile set off the bomb!"));
+		Mission->Lose(SBArt::Say(TEXT("Lose.Bomb")));
 	}
 }
 
@@ -551,10 +450,17 @@ void ASBBomb::Tick(float DeltaTime)
 	{
 		return;
 	}
-	Disc->SetMaterial(0, USBWorld::Get(this).Paint(SB::Hex(TEXT("40f2f5"))));
+	Disc->SetCustomPrimitiveDataVector4(0, FVector4(0.3, 4.4, 4.6, 0.9));
 	if (Mission->Hero->bActive && FVector::Dist2D(Mission->Hero->GetActorLocation(), GetActorLocation()) < Ring)
 	{
 		Progress += DeltaTime;
+		NextBeep -= DeltaTime;
+		if (NextBeep <= 0.0)
+		{
+			NextBeep = 1.0 / 3.0;
+			const double Pitch = 1.0 + Progress / Need * 0.3;
+			SBArt::Play(this, TEXT("S_Beep"), -6.0, Pitch, Pitch);
+		}
 		if (Progress >= Need)
 		{
 			bDone = true;

@@ -4,7 +4,11 @@ Everything needed to build **स्लो-बूम (Slow-Boom)**, the slow-moti
 
 ![Slow-Boom](docs/images/game_missile.jpg)
 
-**The `develop` branch has a playable grey-box Unreal 5.9 project**: all three missions and their rules, on simple shapes. It does not use the models, sounds, Hindi text or level files in this repo yet. The original is the Godot version, [`teoarjun/slow-boom`](https://github.com/teoarjun/slow-boom).
+**The `develop` branch has a playable Unreal 5.9 project**: all three missions, built from the models, sounds, Hindi text and level files in this repo. Still missing: choosing a hero, the intro, touch controls and graphics settings. The original is the Godot version, [`teoarjun/slow-boom`](https://github.com/teoarjun/slow-boom).
+
+| Mission 1 | Mission 2 |
+|---|---|
+| ![Mission 1 in Unreal](docs/images/ue_mission1.jpg) | ![Mission 2 in Unreal](docs/images/ue_mission2.jpg) |
 
 | Start here | |
 |---|---|
@@ -19,6 +23,13 @@ Everything needed to build **स्लो-बूम (Slow-Boom)**, the slow-moti
 Scripts/build.sh     # compile the editor target
 Scripts/test.sh      # play the whole game headless and check the rules
 Scripts/shots.sh     # same, with real rendering; screenshots go to Saved/Shots
+```
+
+After changing files in `assets/`, close the editor and run:
+
+```sh
+Scripts/import.sh                     # assets/ into Content/SlowBoom
+Scripts/import.sh make_materials.py   # rebuild the materials
 ```
 
 Then open `SlowBoom.uproject` and press Play. The scripts expect the engine in `~/Games/UE_5.9`; set `UE_ROOT` if it is elsewhere.
@@ -38,12 +49,15 @@ Gamepad works for play: sticks, right trigger to fire, left shoulder to boost, A
 | File (`Source/SlowBoom`) | Job |
 |---|---|
 | `SBMission` | Rules: timer, missiles, chains, stars, win and lose |
-| `SBLevels` | Layout and lighting of the three missions |
-| `SBDestruction` | Buildings, vehicles, debris, gate, bomb, explosions |
+| `SBLevels` | Builds a mission from `data/levels` |
+| `SBArt` | Finds meshes, characters, sounds, fonts and Hindi text |
+| `SBAnim` | Blends legs, arms, recoil and flinch |
+| `SBEffects` | Fire, smoke, sparks and missile trail |
+| `SBDestruction` | Buildings, vehicles, debris, gate, bomb |
 | `SBPeople` | Hero, goons, hostages |
 | `SBMissile` | Missile steering, goon shots |
 | `SBCamera` | Hero, missile and explosion cameras |
-| `SBWorld` | Slow motion (the only place time scale changes), coloured shape kit |
+| `SBWorld` | Slow motion (the only place time scale changes), materials, shop signs |
 | `SBGame` | Input, screen flow, save file, HUD |
 | `SBAutoTest` | Automated playthrough |
 

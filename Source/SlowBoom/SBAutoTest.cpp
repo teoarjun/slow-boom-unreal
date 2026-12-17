@@ -1,15 +1,18 @@
 #include "SBAutoTest.h"
+#include "SBArt.h"
 #include "SBCamera.h"
 #include "SBGame.h"
 #include "SBMissile.h"
 #include "SBPeople.h"
 #include "SBWorld.h"
 #include "SlowBoom.h"
+#include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "HAL/PlatformMisc.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
+#include "StaticMeshResources.h"
 #include "UnrealClient.h"
 
 using SB::Pos;
@@ -45,6 +48,9 @@ void ASBAutoTest::Snap(const FString& Name)
 void ASBAutoTest::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	const double Now = FPlatformTime::Seconds();
+	if (LastFrame > 0.0) { Frames.Add((Now - LastFrame) * 1000.0); }
+	LastFrame = Now;
 	if (!Path.IsEmpty() && M().Missile)
 	{
 		while (Path.Num() > 1 && FVector::Dist(M().Missile->GetActorLocation(), Path[0]) < 350.0)
@@ -55,6 +61,8 @@ void ASBAutoTest::Tick(float DeltaTime)
 	}
 	if (At >= Steps.Num())
 	{
+		Frames.Sort();
+		UE_LOG(LogSlowBoom, Display, TEXT("AUTOTEST frame time: typical %.1f ms, slowest 1%% over %.1f ms"), Frames[Frames.Num() / 2], Frames[Frames.Num() * 99 / 100]);
 		UE_LOG(LogSlowBoom, Display, TEXT("AUTOTEST %d passed, %d failed"), Passed, Failed);
 		SetActorTickEnabled(false);
 		FPlatformMisc::RequestExitWithStatus(false, Failed ? 1 : 0);
@@ -128,6 +136,15 @@ void ASBAutoTest::Script()
 	Do([] {}, 1.5);
 	Do([this] { Snap(TEXT("menu")); }, 0.3);
 
+	// #808080 must arrive as linear 0.22 (0x38), which is what M_SBToon expects.
+	Do([this]
+	{
+		TSet<FString> Seen;
+		const FColorVertexBuffer& B = SBArt::Mesh(TEXT("SM_ColourCheck"))->GetRenderData()->LODResources[0].VertexBuffers.ColorVertexBuffer;
+		for (uint32 i = 0; i < B.GetNumVertices(); ++i) { Seen.Add(B.VertexColor(i).ToHex()); }
+		Check(Seen.Contains(TEXT("383838FF")), TEXT("mesh colours survive the import: ") + FString::Join(Seen, TEXT(" ")));
+	});
+
 	// Movement, flight and slow motion
 	Do([this] { Game().Play(0); }, 0.5);
 	Do([this] { Snap(TEXT("street1")); Mark = M().TimeLeft; Before = int32(M().Hero->Feet().X); }, 0.1);
@@ -153,6 +170,11 @@ void ASBAutoTest::Script()
 
 	// Street 1
 	Do([this] { Game().Play(0); }, 0.4);
+	Do([this] { M().Hero->Place(FVector(-300, 250, 10), -50); M().Hero->AimPitch = 0; }, 0.6);
+	Do([this] { Snap(TEXT("shops")); }, 0.1);
+	Do([this] { M().Hero->bActive = false; M().Hero->bFrontView = true; M().Hero->Place(FVector(-300, 0, 10), 180); }, 0.5);
+	Do([this] { Snap(TEXT("hero")); }, 0.1);
+	Do([this] { M().Hero->bActive = true; M().Hero->bFrontView = false; });
 	Shoot(Pos(0, 0, -5), One(Pos(1.5, 0.9, -28)), TEXT("rickshaws"));
 	Do([this]
 	{

@@ -2,29 +2,13 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "SBArt.h"
 #include "SBWorld.h"
 #include "SBDestruction.generated.h"
 
 class ASBMission;
 class UBoxComponent;
-class UPointLightComponent;
 class UStaticMeshComponent;
-
-/** Expanding solid puffs and a flash. Placeholder until Niagara effects are in. */
-UCLASS()
-class ASBExplosion : public AActor
-{
-	GENERATED_BODY()
-public:
-	ASBExplosion();
-	void Setup(double InRadius);
-	virtual void Tick(float DeltaTime) override;
-private:
-	struct FPuff { TWeakObjectPtr<UStaticMeshComponent> Mesh; FVector Dir; double Size; };
-	TArray<FPuff> Puffs;
-	UPROPERTY() TObjectPtr<UPointLightComponent> Flash;
-	double Radius = 500.0, Age = 0.0;
-};
 
 /** A flying chunk. Lethal chunks (building pieces) knock goons out and hurt hostages. */
 UCLASS()
@@ -33,16 +17,16 @@ class ASBDebris : public AActor
 	GENERATED_BODY()
 public:
 	ASBDebris();
-	void Setup(const FVector& Size, const FLinearColor& Colour, const FVector& Velocity, bool bInLethal);
+	/** Size is the piece; the mesh is scaled by MeshScale inside it. */
+	void Setup(const FString& MeshName, const FSBTint& Tint, const FVector& Size, const FVector& MeshScale, const FVector& Velocity, bool bInLethal);
 	void OnBlast(const FVector& At, double Radius);
 	virtual void Tick(float DeltaTime) override;
 
-	UPROPERTY() TObjectPtr<UStaticMeshComponent> Mesh;
+	UPROPERTY() TObjectPtr<UBoxComponent> Box;
 	double Reach = 50.0;
 	bool bLethal = false;
 private:
 	double Life = 7.0;
-	FVector FullScale = FVector::OneVector;
 };
 
 UENUM()
@@ -70,20 +54,25 @@ private:
 	void Explode();
 };
 
-struct FSBBuildingStyle
+/** One building from a level file. */
+struct FSBBuildingPlan
 {
-	FLinearColor Wall, Trim, Awning;
-	bool bTiled = true, bGlass = false;
+	struct FCell { FString Mesh, Detail; };
+	FIntVector Size = FIntVector(2, 3, 2);  ///< width, floors, depth
+	TMap<FIntVector, FCell> Cells;          ///< column, floor, depth
+	FSBTint Tint;
+	FString Sign;
+	bool bGlass = false;
 };
 
-/** Block building. Cells in a blast shatter; cells that lose their support fall. Front is local -X. */
+/** Cells in a blast shatter; cells that lose their support fall. Front is local -X. */
 UCLASS()
 class ASBBuilding : public AActor
 {
 	GENERATED_BODY()
 public:
 	ASBBuilding();
-	void Setup(ASBMission* InMission, const FIntVector& InCells, const FSBBuildingStyle& InStyle);
+	void Setup(ASBMission* InMission, const FSBBuildingPlan& InPlan);
 	void OnBlast(const FVector& At, double Radius);
 	int32 CellsLeft() const { return Alive.Num(); }
 	FIntVector Cells = FIntVector(2, 3, 2);  ///< width, floors, depth
@@ -91,11 +80,12 @@ public:
 private:
 	UPROPERTY() TObjectPtr<ASBMission> Mission;
 	UPROPERTY() TArray<TObjectPtr<UInstancedStaticMeshComponent>> View;
-	FSBBuildingStyle Style;
+	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> SignParts;
+	FSBBuildingPlan Plan;
 	TSet<FIntVector> Alive;
 	FVector Centre(const FIntVector& C) const;
 	void Redraw();
-	void AddCell(FSBKit& Detail, const FIntVector& C) const;
+	void AddSign();
 	void Shatter(const FIntVector& C, const FVector& At);
 };
 
@@ -113,6 +103,7 @@ public:
 private:
 	UPROPERTY() TObjectPtr<ASBMission> Mission;
 	UPROPERTY() TObjectPtr<UBoxComponent> Door;
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Veil;
 	double Lift = 0.0;
 };
 
@@ -133,4 +124,5 @@ public:
 private:
 	UPROPERTY() TObjectPtr<ASBMission> Mission;
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Disc;
+	double NextBeep = 0.0;
 };

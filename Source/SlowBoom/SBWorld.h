@@ -4,7 +4,9 @@
 #include "Subsystems/WorldSubsystem.h"
 #include "SBWorld.generated.h"
 
+struct FSBTint;
 class UMaterialInstanceDynamic;
+class UTextureRenderTarget2D;
 class UStaticMesh;
 class UInstancedStaticMeshComponent;
 
@@ -22,12 +24,17 @@ public:
 	double TimeScale() const { return Current; }
 
 	UMaterialInstanceDynamic* Paint(const FLinearColor& Colour);
+	UMaterialInstanceDynamic* Toon(const FSBTint& Tint);
+	/** Shop sign: Hindi text drawn once into a texture. */
+	UMaterialInstanceDynamic* Sign(const FString& Text, const FLinearColor& Back, const FLinearColor& Ink, const FIntPoint& Pixels);
 
 	virtual void Tick(float DeltaTime) override;
 	virtual TStatId GetStatId() const override;
 
 private:
 	UPROPERTY() TMap<uint32, TObjectPtr<UMaterialInstanceDynamic>> Paints;
+	UPROPERTY() TMap<uint32, TObjectPtr<UMaterialInstanceDynamic>> Toons;
+	UPROPERTY() TMap<FString, TObjectPtr<UMaterialInstanceDynamic>> Signs;
 	double Current = 1.0, Target = 1.0, From = 1.0, Alpha = 1.0, Rate = 8.0;
 	void Apply(double Scale);
 };
